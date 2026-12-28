@@ -1,0 +1,46 @@
+name: AutoDiag checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  local:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+      - run: python -S run_report.py
+      - run: python -S evaluate_ai.py
+      - run: python -S stress.py
+      - run: python -S audit_claims.py
+      - run: python -S preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.os }}
+          path: reports/*.html
+  extras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-full.txt
+      - run: python verify_full.py
+        env:
+          WORKFLOW: langgraph
+          VECTOR_DB: chroma
+          ANONYMIZED_TELEMETRY: 'False'
+      - run: python -m pip install "mcp>=1.20,<2"
+      - run: python verify_mcp.py
+      - run: python verify_stack.py
+        env:
+          AGENT_RUNTIME: langgraph
+          HISTORY_DB: chroma
+          ANONYMIZED_TELEMETRY: 'False'
+      - run: python -m pytest -q

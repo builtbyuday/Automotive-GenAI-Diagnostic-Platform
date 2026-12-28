@@ -1,0 +1,2465 @@
+{
+  "summary": {
+    "valid": 80,
+    "invalid": 160,
+    "false_accept": 0,
+    "false_reject": 0
+  },
+  "retrospective": [
+    {
+      "case": "ICE mapping",
+      "timing": null,
+      "issues": []
+    },
+    {
+      "case": "ICE rejected",
+      "timing": null,
+      "issues": []
+    },
+    {
+      "case": "ICE late",
+      "timing": {
+        "actual_ms": 101.0,
+        "limit_ms": 100.0,
+        "overrun_ms": 1.0
+      },
+      "issues": []
+    },
+    {
+      "case": "ICE display",
+      "timing": null,
+      "issues": [
+        "limitation ends mid-sentence"
+      ]
+    },
+    {
+      "case": "EV mapping",
+      "timing": null,
+      "issues": []
+    },
+    {
+      "case": "EV rejected",
+      "timing": null,
+      "issues": []
+    },
+    {
+      "case": "EV late",
+      "timing": {
+        "actual_ms": 101.0,
+        "limit_ms": 100.0,
+        "overrun_ms": 1.0
+      },
+      "issues": [
+        "limitation ends mid-sentence",
+        "limitation misstates the delay relative to the limit"
+      ]
+    },
+    {
+      "case": "EV display",
+      "timing": null,
+      "issues": []
+    }
+  ],
+  "probes": [
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The limit was exceeded by 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The limit was exceeded by 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The limit was exceeded by 51 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "There was a 1 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "There was a 50 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "There was a 51 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The overrun is 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The overrun is 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The overrun is 51 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The reply arrived 1 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The reply arrived 50 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "51 ms"
+      },
+      "claim": "The reply arrived 51 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The limit was exceeded by 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The limit was exceeded by 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The limit was exceeded by 52 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "There was a 2 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "There was a 50 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "There was a 52 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The overrun is 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The overrun is 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The overrun is 52 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The reply arrived 2 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The reply arrived 50 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "52 ms"
+      },
+      "claim": "The reply arrived 52 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The limit was exceeded by 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The limit was exceeded by 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The limit was exceeded by 55 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "There was a 5 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "There was a 50 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "There was a 55 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The overrun is 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The overrun is 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The overrun is 55 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The reply arrived 5 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The reply arrived 50 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "55 ms"
+      },
+      "claim": "The reply arrived 55 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The limit was exceeded by 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The limit was exceeded by 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The limit was exceeded by 60 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "There was a 10 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "There was a 50 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "There was a 60 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The overrun is 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The overrun is 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The overrun is 60 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The reply arrived 10 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The reply arrived 50 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "60 ms"
+      },
+      "claim": "The reply arrived 60 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The limit was exceeded by 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The limit was exceeded by 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The limit was exceeded by 75 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "There was a 25 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "There was a 50 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "There was a 75 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The overrun is 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The overrun is 50 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The overrun is 75 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The reply arrived 25 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The reply arrived 50 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 50 ms",
+        "actual": "75 ms"
+      },
+      "claim": "The reply arrived 75 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The limit was exceeded by 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The limit was exceeded by 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The limit was exceeded by 101 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "There was a 1 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "There was a 100 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "There was a 101 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The overrun is 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The overrun is 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The overrun is 101 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The reply arrived 1 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The reply arrived 100 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "101 ms"
+      },
+      "claim": "The reply arrived 101 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The limit was exceeded by 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The limit was exceeded by 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The limit was exceeded by 102 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "There was a 2 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "There was a 100 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "There was a 102 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The overrun is 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The overrun is 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The overrun is 102 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The reply arrived 2 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The reply arrived 100 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "102 ms"
+      },
+      "claim": "The reply arrived 102 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The limit was exceeded by 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The limit was exceeded by 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The limit was exceeded by 105 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "There was a 5 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "There was a 100 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "There was a 105 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The overrun is 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The overrun is 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The overrun is 105 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The reply arrived 5 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The reply arrived 100 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "105 ms"
+      },
+      "claim": "The reply arrived 105 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The limit was exceeded by 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The limit was exceeded by 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The limit was exceeded by 110 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "There was a 10 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "There was a 100 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "There was a 110 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The overrun is 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The overrun is 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The overrun is 110 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The reply arrived 10 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The reply arrived 100 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "110 ms"
+      },
+      "claim": "The reply arrived 110 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The limit was exceeded by 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The limit was exceeded by 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The limit was exceeded by 125 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "There was a 25 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "There was a 100 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "There was a 125 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The overrun is 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The overrun is 100 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The overrun is 125 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The reply arrived 25 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The reply arrived 100 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 100 ms",
+        "actual": "125 ms"
+      },
+      "claim": "The reply arrived 125 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The limit was exceeded by 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The limit was exceeded by 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The limit was exceeded by 251 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "There was a 1 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "There was a 250 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "There was a 251 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The overrun is 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The overrun is 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The overrun is 251 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The reply arrived 1 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The reply arrived 250 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "251 ms"
+      },
+      "claim": "The reply arrived 251 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The limit was exceeded by 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The limit was exceeded by 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The limit was exceeded by 252 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "There was a 2 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "There was a 250 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "There was a 252 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The overrun is 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The overrun is 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The overrun is 252 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The reply arrived 2 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The reply arrived 250 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "252 ms"
+      },
+      "claim": "The reply arrived 252 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The limit was exceeded by 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The limit was exceeded by 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The limit was exceeded by 255 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "There was a 5 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "There was a 250 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "There was a 255 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The overrun is 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The overrun is 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The overrun is 255 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The reply arrived 5 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The reply arrived 250 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "255 ms"
+      },
+      "claim": "The reply arrived 255 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The limit was exceeded by 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The limit was exceeded by 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The limit was exceeded by 260 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "There was a 10 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "There was a 250 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "There was a 260 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The overrun is 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The overrun is 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The overrun is 260 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The reply arrived 10 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The reply arrived 250 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "260 ms"
+      },
+      "claim": "The reply arrived 260 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The limit was exceeded by 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The limit was exceeded by 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The limit was exceeded by 275 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "There was a 25 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "There was a 250 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "There was a 275 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The overrun is 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The overrun is 250 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The overrun is 275 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The reply arrived 25 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The reply arrived 250 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 250 ms",
+        "actual": "275 ms"
+      },
+      "claim": "The reply arrived 275 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The limit was exceeded by 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The limit was exceeded by 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The limit was exceeded by 501 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "There was a 1 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "There was a 500 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "There was a 501 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The overrun is 1 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The overrun is 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The overrun is 501 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The reply arrived 1 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The reply arrived 500 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "501 ms"
+      },
+      "claim": "The reply arrived 501 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The limit was exceeded by 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The limit was exceeded by 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The limit was exceeded by 502 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "There was a 2 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "There was a 500 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "There was a 502 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The overrun is 2 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The overrun is 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The overrun is 502 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The reply arrived 2 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The reply arrived 500 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "502 ms"
+      },
+      "claim": "The reply arrived 502 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The limit was exceeded by 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The limit was exceeded by 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The limit was exceeded by 505 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "There was a 5 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "There was a 500 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "There was a 505 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The overrun is 5 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The overrun is 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The overrun is 505 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The reply arrived 5 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The reply arrived 500 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "505 ms"
+      },
+      "claim": "The reply arrived 505 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The limit was exceeded by 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The limit was exceeded by 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The limit was exceeded by 510 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "There was a 10 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "There was a 500 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "There was a 510 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The overrun is 10 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The overrun is 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The overrun is 510 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The reply arrived 10 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The reply arrived 500 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "510 ms"
+      },
+      "claim": "The reply arrived 510 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The limit was exceeded by 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The limit was exceeded by 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The limit was exceeded by 525 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "There was a 25 ms difference.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "There was a 500 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "There was a 525 ms difference.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The overrun is 25 ms.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The overrun is 500 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The overrun is 525 ms.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The reply arrived 25 ms late.",
+      "valid": true,
+      "accepted": true
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The reply arrived 500 ms late.",
+      "valid": false,
+      "accepted": false
+    },
+    {
+      "check": {
+        "clause": "TEST.TIME",
+        "expected": "\u2264 500 ms",
+        "actual": "525 ms"
+      },
+      "claim": "The reply arrived 525 ms late.",
+      "valid": false,
+      "accepted": false
+    }
+  ]
+}

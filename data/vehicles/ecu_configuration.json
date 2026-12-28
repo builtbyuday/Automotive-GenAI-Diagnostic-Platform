@@ -1,0 +1,48 @@
+{
+  "SYNTH_ICE_001": [
+    {
+      "ecu_id": "ECM",
+      "name": "Engine Control Module",
+      "role": "Powertrain control",
+      "network": "CAN"
+    },
+    {
+      "ecu_id": "TCM",
+      "name": "Transmission Control Module",
+      "role": "Transmission control",
+      "network": "CAN"
+    },
+    {
+      "ecu_id": "ABS",
+      "name": "Anti-lock Braking System",
+      "role": "Brake control",
+      "network": "CAN"
+    }
+  ],
+  "SYNTH_EV_001": [
+    {
+      "ecu_id": "BMS",
+      "name": "Battery Management System",
+      "role": "Battery monitoring",
+      "network": "CAN"
+    },
+    {
+      "ecu_id": "VCU",
+      "name": "Vehicle Control Unit",
+      "role": "Vehicle coordination",
+      "network": "CAN"
+    },
+    {
+      "ecu_id": "OBC",
+      "name": "On-board Charger",
+      "role": "Charging",
+      "network": "CAN"
+    },
+    {
+      "ecu_id": "MCU",
+      "name": "Motor Control Unit",
+      "role": "Electric drive",
+      "network": "CAN"
+    }
+  ]
+}

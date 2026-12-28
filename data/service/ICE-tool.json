@@ -1,0 +1,14 @@
+[
+  {
+    "session_id": "ICE-DEMO-001",
+    "operation": "ECM parameter",
+    "request_row": 4,
+    "display": 66
+  },
+  {
+    "session_id": "ICE-DEMO-001",
+    "operation": "ECM parameter",
+    "request_row": 6,
+    "display": null
+  }
+]

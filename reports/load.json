@@ -1,0 +1,8 @@
+{
+  "requests": 20,
+  "workers": 4,
+  "seconds": 5.559,
+  "median_seconds": 1.006,
+  "p95_seconds": 1.565,
+  "cases_per_second": 3.598
+}

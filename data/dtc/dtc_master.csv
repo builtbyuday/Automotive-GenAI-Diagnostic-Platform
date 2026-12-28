@@ -1,0 +1,6 @@
+dtc,description,system,powertrain,source_type,notes
+P0301,Cylinder 1 Misfire Detected,Engine,ICE,synthetic_reference,Illustrative reference; confirm applicability and OEM test plan.
+P0171,System Too Lean (Bank 1),Engine,ICE,synthetic_reference,Illustrative reference; not a diagnosis of a failed component.
+P0420,Catalyst System Efficiency Below Threshold (Bank 1),Aftertreatment,ICE,synthetic_reference,Confirm monitor conditions and OEM procedure.
+P0562,System Voltage Low,Electrical,Both,synthetic_reference,Check applicable power supply and measurement evidence.
+P0A80,Replace Hybrid/Electric Battery Pack,HV Battery,EV,synthetic_reference,Generic code description; never infer pack replacement from code alone.

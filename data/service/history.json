@@ -1,0 +1,8 @@
+[
+ {"id":"DEF-214","ecu":"ECM","symptom":"Parameter unavailable after update. Wrong identifier mapping in service tool.","signature":"mapping","resolution":"Restored the variant-specific DID table and verified the outgoing request."},
+ {"id":"DEF-188","ecu":"ECM","symptom":"Supported data identifier rejected with NRC 31 for this software variant.","signature":"rejected","resolution":"Aligned the diagnostic specification with the installed ECU revision."},
+ {"id":"DEF-172","ecu":"ECM","symptom":"Slow read exceeded the response deadline under logging load.","signature":"late","resolution":"Separated capture timestamps from the service tool scheduling delay."},
+ {"id":"DEF-406","ecu":"BMS","symptom":"Battery charge display is twice the recorded value. Scaling error in the UI.","signature":"display","resolution":"Corrected display scaling in the battery parameter definition."},
+ {"id":"DEF-392","ecu":"BMS","symptom":"Battery parameter unavailable because the tool requested a stale identifier.","signature":"mapping","resolution":"Selected the correct vehicle variant configuration."},
+ {"id":"DEF-389","ecu":"BMS","symptom":"Delayed battery data read timed out during capture.","signature":"late","resolution":"Fixed blocking work in the log collector."}
+]

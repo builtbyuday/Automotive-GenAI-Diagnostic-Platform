@@ -1,0 +1,40 @@
+{
+  "session_id": "SYNTH_UDS_SESSION_001",
+  "vehicle_id": "SYNTH_ICE_001",
+  "synthetic": true,
+  "notice": "Protocol-shaped teaching fixture; not an OEM diagnostic sequence.",
+  "messages": [
+    {
+      "timestamp": 1.0,
+      "direction": "request",
+      "ecu": "ECM",
+      "payload_hex": "19 02 0A",
+      "service_id": "0x19",
+      "interpretation": "ReadDTCInformation request (illustrative subfunction/data record)."
+    },
+    {
+      "timestamp": 1.1,
+      "direction": "response",
+      "ecu": "ECM",
+      "payload_hex": "59 02 FF 03 01 00 0A",
+      "service_id": "0x59",
+      "interpretation": "Positive response example; payload is illustrative and not fully decoded."
+    },
+    {
+      "timestamp": 2.0,
+      "direction": "request",
+      "ecu": "ECM",
+      "payload_hex": "22 F1 01",
+      "service_id": "0x22",
+      "interpretation": "ReadDataByIdentifier request for illustrative DID F101."
+    },
+    {
+      "timestamp": 2.1,
+      "direction": "response",
+      "ecu": "ECM",
+      "payload_hex": "62 F1 01 53 59 4E 54 48",
+      "service_id": "0x62",
+      "interpretation": "Positive response example containing synthetic identifier bytes."
+    }
+  ]
+}

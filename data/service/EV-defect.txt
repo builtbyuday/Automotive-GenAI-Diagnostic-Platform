@@ -1,0 +1,1 @@
+Battery charge reads double on the screen.

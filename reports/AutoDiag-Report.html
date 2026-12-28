@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoDiag AI | Service tool and vehicle test report</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6fa;color:#172d43;margin:0;font:15px/1.5 system-ui}
+main{max-width:980px;margin:auto;padding:4vw 3vw}header{background:#102c44;color:white;padding:26px;border-radius:14px}
+small,b{font-weight:700;letter-spacing:.06em}small{color:#88e4da}h1{font-size:clamp(23px,4vw,34px);margin:8px 0}
+section{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:18px 0}
+span{display:inline-block;font-weight:700;border-radius:6px;padding:4px 9px}
+.good{color:#075f48;background:#ccf5e5}.bad{color:#942821;background:#ffe5da}
+table{border-collapse:collapse;width:100%;background:white}td,th{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid #dae3eb}
+th{background:#dfeaf2}b,code{color:#345979}code,pre{font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{color:#8e2424}p{color:#486075}tr{break-inside:avoid}
+@media(max-width:600px){td,th{padding:6px;font-size:13px}td:nth-child(2){overflow-wrap:anywhere}}
+@media print{main{padding:0}header,small{color:black}body{font-size:12px;background:white}}
+</style><main><header><small>AUTODIAG AI &nbsp; / &nbsp; 4.2 • ENGINEERING REVIEW</small>
+<h1>Requirements test report</h1>2026-12-28T13:03:27+00:00 · Python 3.12.16 · Linux</header>
+<section><span class="good">All checks passed</span>
+<strong>95 of 95 criteria passed</strong> 95 tests run · 0 failed · 0 errors · 0 skipped · 14906.47 ms</section>
+<table><thead><tr><th>ID</th><th>Acceptance criterion and test</th><th>Result</th></tr></thead>
+<tbody><tr><td><b>VEH-01</b></td><td><strong>Vehicle coverage</strong><br>The master file contains both ICE and EV powertrains.
+        <br><code>test_vehicle_samples_include_ice_and_ev</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>VEH-02</b></td><td><strong>Fuel validation</strong><br>Creating a petrol EV raises ValueError.
+        <br><code>test_rejects_invalid_ev_fuel_type</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>ECU-01</b></td><td><strong>ECU assignments</strong><br>The ECU list matches the master. ICE includes ECM and EV includes BMS.
+        <br><code>test_ecu_configuration</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>DTC-01</b></td><td><strong>Fault code applicability</strong><br>P0301 returns one ICE match and no EV match. P0562 returns one EV match.
+        <br><code>test_dtc_catalog_filters_by_powertrain</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>CAN-01</b></td><td><strong>ICE signal decoding</strong><br>The first three values are 1,726 rpm, 40 km/h and 83 °C, in order.
+        <br><code>test_can_parser_decodes_supported_obd_pids</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>CAN-02</b></td><td><strong>Payload length</strong><br>Reject a one-byte payload with a declared length of two bytes.
+        <br><code>test_can_payload_dlc_validation</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>CAN-03</b></td><td><strong>EV frame integrity</strong><br>Read frames 0x701 and 0x702 in order, each with eight valid bytes.
+        <br><code>test_ev_can</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>UDS-01</b></td><td><strong>Session pairing</strong><br>Return two pairs. The first links service 0x19 to response 0x59.
+        <br><code>test_uds_request_response_pairs</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S3-02</b></td><td><strong>Abstention</strong><br>Return no sources for an unrelated question or wrong powertrain.
+        <br><code>test_absent</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S2-01</b></td><td><strong>EV ASC and DBC</strong><br>Decode 30 frames, signed current, charge scale and temperature offset.
+        <br><code>test_asc</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S8-01</b></td><td><strong>Release contents</strong><br>Include launchers, container definition and training manuals.
+        <br><code>test_assets</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S2-02</b></td><td><strong>DBC bounds</strong><br>Reject a signal wider than the declared frame.
+        <br><code>test_bad_dbc</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S2-04</b></td><td><strong>Response validation</strong><br>Reject wrong DID, truncated records and wrong vehicle.
+        <br><code>test_bad_session</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S4-02</b></td><td><strong>Time correlation</strong><br>Associate nearby samples only when the traces share a clock.
+        <br><code>test_clock</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S4-01</b></td><td><strong>Evidence separation</strong><br>Distinguish requested P0171 from recorded P0301.
+        <br><code>test_context</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S6-01</b></td><td><strong>History and audit</strong><br>Save an authorized case and record unauthorized access.
+        <br><code>test_history</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S7-01</b></td><td><strong>Untrusted evidence</strong><br>Keep uploaded text out of the provider prompt and answer.
+        <br><code>test_injection</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S5-02</b></td><td><strong>Provider contracts</strong><br>Parse simulated OpenAI and Gemini responses and reject invented output.
+        <br><code>test_models</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S5-03</b></td><td><strong>Offline operation</strong><br>Use no network for either built-in investigation.
+        <br><code>test_offline</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S3-03</b></td><td><strong>Chunk provenance</strong><br>Preserve page numbers across overlapping chunks.
+        <br><code>test_pages</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S3-01</b></td><td><strong>Retrieval evaluation</strong><br>Rank the intended page first for six labeled queries.
+        <br><code>test_retrieval</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S5-01</b></td><td><strong>Engineer review</strong><br>Gate the evidence request until approval.
+        <br><code>test_review</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S7-02</b></td><td><strong>Input limits</strong><br>Reject oversized analysis requests.
+        <br><code>test_size</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S2-03</b></td><td><strong>Session analysis</strong><br>Keep pending responses, parse DTC status and recognize NRC 31.
+        <br><code>test_uds</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>S2-05</b></td><td><strong>Unknown records</strong><br>Retain raw DTC bytes without guessing a mapping.
+        <br><code>test_unknown</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T12</b></td><td><strong>Report and access</strong><br>Verify authorization, five SVG views and escaped user content.
+        <br><code>test_api</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T03</b></td><td><strong>Applicability</strong><br>Refuse an incompatible ECU, software revision, variant or session.
+        <br><code>test_applicability</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T02</b></td><td><strong>Display conversion</strong><br>Require 80% for raw A0 and identify a reported 160%.
+        <br><code>test_ev</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T01</b></td><td><strong>Defect isolation</strong><br>Locate row 6 after a passing ECM read.
+        <br><code>test_first</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T06</b></td><td><strong>Retest correction</strong><br>The EV passes when its displayed value is corrected to 80%.
+        <br><code>test_fixed</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T08</b></td><td><strong>Test generation</strong><br>Match all 18 oracle verdicts including deadline and byte boundaries.
+        <br><code>test_gen</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T10</b></td><td><strong>Competing explanations</strong><br>Show counterevidence and verification steps for each candidate.
+        <br><code>test_hypotheses</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T05</b></td><td><strong>Missing evidence</strong><br>Missing display results stay unknown, without a root cause claim.
+        <br><code>test_missing</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T11</b></td><td><strong>AI test contract</strong><br>Validate simulated model input and derive its verdict locally.
+        <br><code>test_model</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T09</b></td><td><strong>Independent replay</strong><br>Reparse response bytes and detect a modified payload.
+        <br><code>test_mutation</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T04</b></td><td><strong>Incomplete read</strong><br>Pending-only responses must not be treated as a completed transaction.
+        <br><code>test_pending</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>T07</b></td><td><strong>Semantic ranking</strong><br>Retrieve correct cases from paraphrases without the pattern bonus.
+        <br><code>test_similar</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E10</b></td><td><strong>Attribution</strong><br>Reject invented and wrongly cited facts while counting coverage.
+        <br><code>test_attribution</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E14</b></td><td><strong>Missing evidence</strong><br>Block completed review when display data is absent.
+        <br><code>test_block</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E12</b></td><td><strong>Cloud consent</strong><br>Reject provider selection without explicit consent.
+        <br><code>test_consent</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E01</b></td><td><strong>Transformer</strong><br>Produce normalized 16-dimensional vectors and an empty signal for unknown words.
+        <br><code>test_encoder</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E07</b></td><td><strong>Search recovery</strong><br>Expand a failed search and replay a matching case.
+        <br><code>test_expansion</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E04</b></td><td><strong>Graph traversal</strong><br>Connect baseline to fault and tests without crossing vehicle scope.
+        <br><code>test_graph</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E15</b></td><td><strong>Identity binding</strong><br>Use server-defined roles and suppress token values in the response.
+        <br><code>test_identity</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E08</b></td><td><strong>Image fallback</strong><br>Read verified cached screen and circuit labels only for known fixtures.
+        <br><code>test_image</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E03</b></td><td><strong>Joint ranking</strong><br>Score relevant complaint pairs and preserve rank provenance.
+        <br><code>test_pair</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E11</b></td><td><strong>Tool restrictions</strong><br>Reject a simulated unlisted action and unsupported final claim.
+        <br><code>test_planner</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E05</b></td><td><strong>MCP transport</strong><br>Initialize, discover and call the engineering catalog and reject unknown tools.
+        <br><code>test_protocol</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E02</b></td><td><strong>Hybrid retrieval</strong><br>Rank at least ten of twelve synthetic queries first with no signature bonus.
+        <br><code>test_rank</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E13</b></td><td><strong>Review controls</strong><br>Isolate project records and prevent engineer approval or double disposition.
+        <br><code>test_roles</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E09</b></td><td><strong>Image adapter</strong><br>A simulated provider observation cannot override the trace verdict.
+        <br><code>test_vision_provider</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>E06</b></td><td><strong>Agent routing</strong><br>A corrected case skips historical investigation and regression generation.
+        <br><code>test_workflow</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-01</b></td><td><strong>Catalog alignment</strong><br>Resolve ReqIF ID, JSON revision and PDX parameters for both vehicles.
+        <br><code>test_adapters</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-04</b></td><td><strong>Specialist routing</strong><br>A failure invokes five specialist checks and selects the applicable revision.
+        <br><code>test_assistants</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-09</b></td><td><strong>Structured answer guard</strong><br>Unknown model citation IDs trigger local fallback.
+        <br><code>test_bad_citation</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-02</b></td><td><strong>Specification discrepancy</strong><br>Identify a changed EV scale without changing the approved baseline.
+        <br><code>test_change</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-16</b></td><td><strong>Clean trace</strong><br>Do not open a defect for a passing retest.
+        <br><code>test_clean</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-13</b></td><td><strong>Retest provenance</strong><br>Reject the bundled correction shortcut for an uploaded case.
+        <br><code>test_custom</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-07</b></td><td><strong>Graph evidence</strong><br>Restrict graph answers to the relevant ECU and version.
+        <br><code>test_graph</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-15</b></td><td><strong>External identity boundary</strong><br>Reject missing or invalid authentication configuration.
+        <br><code>test_identity</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-18</b></td><td><strong>Impact analysis</strong><br>Identify all eight directly linked tests on a proposed scale change.
+        <br><code>test_impact</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-06</b></td><td><strong>Read-only follow-up</strong><br>Block attempted decision changes in chat.
+        <br><code>test_injection</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-12</b></td><td><strong>Ticket lifecycle</strong><br>Require review, reject a failing retest, accept a corrected trace and close once.
+        <br><code>test_lifecycle</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-10</b></td><td><strong>Local model protocol</strong><br>Validate a simulated loopback LLM response without a network call.
+        <br><code>test_local</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-08</b></td><td><strong>Manual retrieval</strong><br>Resolve a cited manual page from vehicle context.
+        <br><code>test_manual</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-05</b></td><td><strong>Context memory</strong><br>Keep follow-ups scoped to one case and one user.
+        <br><code>test_memory</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-03</b></td><td><strong>Import boundaries</strong><br>Reject XML declarations of custom entities and invalid request references.
+        <br><code>test_reject_xml</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-11</b></td><td><strong>Approval gate</strong><br>Reject simulated issue creation before evidence review.
+        <br><code>test_review_first</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-17</b></td><td><strong>Enterprise exchange</strong><br>Reconcile simulated work item, ReqIF revision and issue reference.
+        <br><code>test_simulators</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>V4-14</b></td><td><strong>Project metrics</strong><br>Exclude all other projects from case and ticket totals.
+        <br><code>test_stats</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D11</b></td><td><strong>Abstention</strong><br>Passing and incomplete records cannot generate failure hypotheses.
+        <br><code>test_abstain</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D04</b></td><td><strong>Experiment constraints</strong><br>Reject invalid raw values, offsets and unknown experiments.
+        <br><code>test_bounds</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D06</b></td><td><strong>Critic retry</strong><br>A challenge requests session comparisons before a revised proposal.
+        <br><code>test_critic</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D09</b></td><td><strong>Contract checks</strong><br>Reject wrong predictions and nonboolean review responses.
+        <br><code>test_invalid</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D14</b></td><td><strong>Simulated provider</strong><br>Exercise plan, citation, analyst, replay and critic contracts for all scenarios.
+        <br><code>test_live_contract</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D01</b></td><td><strong>Uploaded fault</strong><br>Resolve manual guidance from the incoming session only.
+        <br><code>test_manual</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D10</b></td><td><strong>Model accounting</strong><br>Fabricated provider reports must fail live gates.
+        <br><code>test_metrics</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D03</b></td><td><strong>No DTC</strong><br>Avoid default manual pages for empty DTC lists.
+        <br><code>test_missing</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D12</b></td><td><strong>Offline policy</strong><br>No model invocation is allowed in offline mode.
+        <br><code>test_offline</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D05</b></td><td><strong>Counterfactuals</strong><br>Verify paired replays at both byte boundaries for both powertrains.
+        <br><code>test_pairs</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D08</b></td><td><strong>Factual controls</strong><br>Reject ungrounded identifiers and invalid citation sets.
+        <br><code>test_reject</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D13</b></td><td><strong>Human review</strong><br>Reject tampered records and veto weak grounding even with high other scores.
+        <br><code>test_review</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D02</b></td><td><strong>DTC scope</strong><br>Reject unrelated and unlinked requirement claims.
+        <br><code>test_scope</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>D07</b></td><td><strong>Testability</strong><br>Weak experiments trigger boundary lookup then stop at the attempt limit.
+        <br><code>test_testability</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R05</b></td><td><strong>Critic independence</strong><br>Reject tautologies, off-topic proposals and unusable next steps.
+        <br><code>test_bad_draft</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R01</b></td><td><strong>Compound failures</strong><br>A late reply with bad display requires two independent changes.
+        <br><code>test_both</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R09</b></td><td><strong>Contrast probes</strong><br>Score positive and misleading elapsed-time statements.
+        <br><code>test_claims</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R11</b></td><td><strong>Timing vocabulary</strong><br>Select controlled clock limitations without passing measured numbers to prose generation.
+        <br><code>test_clock_control</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R02</b></td><td><strong>Matched controls</strong><br>Find an approved read in the same session before blaming ECU support.
+        <br><code>test_control</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R10</b></td><td><strong>Incomplete generation</strong><br>Reject trailing clauses cut off at a generation limit.
+        <br><code>test_cutoff</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R08</b></td><td><strong>Arithmetic grounding</strong><br>Reject the observed deadline error even when each number is cited.
+        <br><code>test_delta</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R07</b></td><td><strong>Constrained proposal</strong><br>Bind mutation to the observed clause and preserve model input choices.
+        <br><code>test_gguf</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R03</b></td><td><strong>Incomplete display</strong><br>Avoid inferring missing display measurements.
+        <br><code>test_missing</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R04</b></td><td><strong>Model evidence selection</strong><br>A local grammar choice only selects catalog text.
+        <br><code>test_selection</code></td><td><span class="good">Passed</span></td></tr><tr><td><b>R06</b></td><td><strong>Modality boundary</strong><br>Prevent sending an image to the text-only GGUF adapter.
+        <br><code>test_vision</code></td><td><span class="good">Passed</span></td></tr></tbody></table>
+<p>Scope covers synthetic Service tool and vehicle data only. IDs are local to this test suite.
+Provider tests use simulated responses. This suite excludes live cloud calls, optional packages, Windows UI and container execution. Passing these checks does not establish diagnostic accuracy.</p></main></html>

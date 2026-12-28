@@ -1,0 +1,10 @@
+.env*
+*.sqlite*
+.git
+.venv
+__pycache__
+reports
+deploy/token.txt
+
+models
+node_modules

@@ -1,0 +1,357 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>AutoDiag AI 4.2 | Model trial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#193249;font:16px/1.55 system-ui}
+main{max-width:1120px;margin:auto;padding:3vw}header{background:#122d43;color:white;padding:28px;border-radius:18px}
+small{font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#14756f}header small{color:#78e2d6}
+h1{font-size:clamp(26px,4vw,44px);line-height:1.13;letter-spacing:-.04em;margin:14px 0}h2{margin:34px 0 10px;letter-spacing:-.025em}
+p{max-width:85ch;margin:9px 0}article,section{background:white;padding:20px;border:1px solid #dce3ee;border-radius:14px;overflow:auto}
+.grid,.pair{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin:14px 0}.pair{grid-template-columns:1fr 1fr}
+b.num{font-size:32px;display:block}table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}th,td{padding:11px;border-bottom:1px solid #dee5ec}
+th{color:#185953;background:#e7f5f2}select{font:inherit;padding:9px;border:1px solid #829bae;border-radius:8px;background:white}
+.warn{border-left:5px solid #b96b23;padding:10px 16px;background:#fff5e4;color:#714217}
+summary{cursor:pointer;color:#126e66;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:730px){.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}article,section{padding:12px}}
+@media print{[hidden]{display:block!important}article{break-inside:avoid}select{display:none}}
+</style><main><header><small>AutoDiag AI 4.2 &nbsp; / &nbsp; Engineering evidence</small>
+<h1>Can the model explain a diagnostic failure?</h1>
+<p>Local CPU trial of Qwen2.5 0.5B Instruct, Q4_K_M. All four runs use the same 12 synthetic ICE and EV scenarios. Inspect the drafts before deciding whether they are useful.</p></header><div class=grid><article><small>Selected evidence</small><b class=num>12/12</b></article><article><small>Drafts accepted</small><b class=num>8/8</b></article><article><small>Abstentions</small><b class=num>4/4</b></article><article><small>Median run</small><b class=num>16.2 s</b></article></div><p class=warn>Acceptance measures automated checks. A same-model critic can accept vague or contradictory language. Independent engineering ratings and human time savings remain unmeasured.</p><h2>01 &nbsp; What changed between runs?</h2><section><table><tr><th>Run</th><th>Planner completed</th><th>Accepted excerpts</th><th>Drafts accepted</th><th>All machine gates</th></tr><tr><td>Free-text pilot</td><td>12</td><td>12</td><td>7</td><td>Fail</td></tr><tr><td>Constrained revision</td><td>12</td><td>12</td><td>8</td><td>Pass</td></tr><tr><td>Arithmetic guard</td><td>12</td><td>12</td><td>6</td><td>Fail</td></tr><tr><td>Controlled timing</td><td>12</td><td>12</td><td>8</td><td>Pass</td></tr></table></section><p>The pilot wrote both explanations. The revisions choose one candidate from each of two different engineering categories and write a limitation and comparison. In the final run, timing limitations and comparisons also come from fixed choices. All select replay inputs. The last two runs use a separate arithmetic guard. Python supplies the clause, mutation and evidence IDs and decides the verdict. This comparison uses development data.</p><h3>What the critic missed</h3><p>The constrained revision described a 101 ms response against a 100 ms limit as a 100 ms difference. Python calculates the 1 ms overrun from the trace. The final guard checks common descriptions of elapsed time and some incomplete sentences independently of the critic.</p><section><table><tr><th>Second run</th><th>Retrospective findings</th></tr><tr><td>ICE display</td><td>limitation ends mid-sentence</td></tr><tr><td>EV late</td><td>limitation ends mid-sentence, limitation misstates the delay relative to the limit</td></tr></table></section><p>Controlled probes across four phrasing patterns and twenty timing combinations. 80 valid and 160 misleading claims, 0 false accepts and 0 false rejections. This covers selected numeric expressions only.</p><p>The third run withheld both timing drafts. A separate prompt-only test claimed the capture clock was missing. The fourth run instead offered specific clock comparisons and evidence gaps as controlled choices. This trades free generation for verifiable timing language.</p><h2>02 &nbsp; Inspect case evidence</h2><label>Scenario &nbsp; <select id=choose><option value="0">ICE · mapping</option><option value="1">ICE · rejected</option><option value="2">ICE · late</option><option value="3">ICE · display</option><option value="4">ICE · pass</option><option value="5">ICE · incomplete</option><option value="6">EV · mapping</option><option value="7">EV · rejected</option><option value="8">EV · late</option><option value="9">EV · display</option><option value="10">EV · pass</option><option value="11">EV · incomplete</option></select></label><div class=case ><h3>ICE · mapping</h3><p>Row 4 · ST-101.REQ expected 22 F101, observed 22 F102.</p><div class=pair><article><small>Pilot / model draft</small><p><b>Hypothesis</b><br>The issue might be related to the ECU not having the required DID.</p><p><b>Alternative</b><br>The issue might be related to the ECU not having the correct DID.</p><p><b>Limitation</b><br>The provided information does not specify the exact cause.</p><p><b>Next check</b><br>Compare the loaded DID table with the approved revision.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;rejection&quot;: &quot;Provide distinct diagnostic causes, avoiding simple negation.&quot;
+  },
+  {
+    &quot;attempt&quot;: 2,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>Stale service-tool DID mapping</p><p><b>Alternative</b><br>A trace-to-operation association may be wrong</p><p><b>Limitation</b><br>The ECU response to a different DID cannot establish support for the required DID.</p><p><b>Next check</b><br>Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;Stale service-tool DID mapping&quot;,
+  &quot;alternative&quot;: &quot;A trace-to-operation association may be wrong&quot;,
+  &quot;limitation&quot;: &quot;The ECU response to a different DID cannot establish support for the required DID.&quot;,
+  &quot;next_check&quot;: &quot;Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 10,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-214&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-101.REQ&quot;,
+  &quot;mutation&quot;: &quot;mapping&quot;
+}</pre></details><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 01</td><td>100</td><td>1</td><td>PASS</td><td>PASS</td></tr><tr><td>mapping</td><td>62 F102 01</td><td>100</td><td>1</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>ICE · rejected</h3><p>Row 4 · ST-101.RES expected 62 F101 xx, observed 7F 22 31.</p><div class=pair><article><small>Pilot / local replay</small><p>Model proposal unavailable or rejected</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;rejection&quot;: &quot;Use the relevant automotive discrepancy in your hypothesis.&quot;
+  },
+  {
+    &quot;attempt&quot;: 2,
+    &quot;rejection&quot;: &quot;Use the relevant automotive discrepancy in your hypothesis.&quot;
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>The ECU support matrix may exclude this variant</p><p><b>Alternative</b><br>A tool connection may have selected the wrong target</p><p><b>Limitation</b><br>The missing evidence is the  ECU  support matrix, which may have excluded this variant.</p><p><b>Next check</b><br>Compare the captured session type and support matrix with the destination address and routing log.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;The ECU support matrix may exclude this variant&quot;,
+  &quot;alternative&quot;: &quot;A tool connection may have selected the wrong target&quot;,
+  &quot;limitation&quot;: &quot;The missing evidence is the  ECU  support matrix, which may have excluded this variant.&quot;,
+  &quot;next_check&quot;: &quot;Compare the captured session type and support matrix with the destination address and routing log.&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 1,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-188&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-101.RES&quot;,
+  &quot;mutation&quot;: &quot;rejected&quot;
+}</pre></details><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 01</td><td>100</td><td>1</td><td>PASS</td><td>PASS</td></tr><tr><td>rejected</td><td>7F 22 31</td><td>100</td><td>None</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>ICE · late</h3><p>Row 4 · ST-101.TIME expected ≤ 100 ms, observed 101 ms.</p><div class=pair><article><small>Pilot / model draft</small><p><b>Hypothesis</b><br>The trace is likely caused by a delayed ECU or transport response.</p><p><b>Alternative</b><br>The trace is likely caused by a tool scheduling or clock issue.</p><p><b>Limitation</b><br>The initial proposal does not provide enough information to make a definitive conclusion.</p><p><b>Next check</b><br>Compare synchronized gateway and ECU timestamps.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>A delayed gateway response</p><p><b>Alternative</b><br>The capture clock may be skewed</p><p><b>Limitation</b><br>The trace lacks synchronized timestamps at the ECU and gateway.</p><p><b>Next check</b><br>Compare ECU send and gateway receive times against a synchronized capture clock.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;A delayed gateway response&quot;,
+  &quot;alternative&quot;: &quot;The capture clock may be skewed&quot;,
+  &quot;limitation&quot;: &quot;The candidate with a 101 ms actual does not match the expected value of 100 ms for ST-101 TIME&quot;,
+  &quot;next_check&quot;: &quot;Compare the captured 101 ms timestamp with the ECU and gateway timestamps to distinguish between these candidates&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 10,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-172&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-101.TIME&quot;,
+  &quot;mutation&quot;: &quot;late&quot;
+}</pre></details><details><summary>Third run · timing decisions</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;rejection&quot;: &quot;Provide a concrete offline comparison.&quot;
+  },
+  {
+    &quot;attempt&quot;: 2,
+    &quot;rejection&quot;: &quot;Provide a concrete offline comparison.&quot;
+  }
+]</pre></details><p><strong>Calculated overrun</strong> &nbsp; 101 ms − 100 ms = 1 ms</p><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 01</td><td>100</td><td>1</td><td>PASS</td><td>PASS</td></tr><tr><td>late</td><td>62 F101 01</td><td>101</td><td>1</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>ICE · display</h3><p>Row 4 · ST-101.UI expected 66 counts, observed 67 counts.</p><div class=pair><article><small>Pilot / model draft</small><p><b>Hypothesis</b><br>The issue is likely due to a tool conversion or formatting error.</p><p><b>Alternative</b><br>The issue is likely due to an ECU supplied a different physical value.</p><p><b>Limitation</b><br>The comparison log does not provide enough information to determine the exact cause.</p><p><b>Next check</b><br>Compare the recorded decoder scale and unit.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>The decoder may apply an outdated conversion</p><p><b>Alternative</b><br>The display may be associated with the wrong frame</p><p><b>Limitation</b><br>The missing evidence is the mismatch between the expected and actual counts of the decoder output.</p><p><b>Next check</b><br>Compare the decoder output, display timestamp, and operation ID over two distinct readings.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;rejection&quot;: &quot;Revise incomplete or incorrect prose: next_check ends mid-sentence. Use short complete sentences without numbers.&quot;
+  },
+  {
+    &quot;attempt&quot;: 2,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;The decoder may apply an outdated conversion&quot;,
+  &quot;alternative&quot;: &quot;The display may be associated with the wrong frame&quot;,
+  &quot;limitation&quot;: &quot;The missing evidence is the display timestamp and operation ID over two distinct readings. This would distinguish the candidates as the display timestamp and operation ID are data,&quot;,
+  &quot;next_check&quot;: &quot;Compare the decoder output, display timestamp and operation ID over two distinct readings&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 10,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-229&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-101.UI&quot;,
+  &quot;mutation&quot;: &quot;display&quot;
+}</pre></details><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 40</td><td>100</td><td>64</td><td>PASS</td><td>PASS</td></tr><tr><td>display</td><td>62 F101 40</td><td>100</td><td>74</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>ICE · pass</h3><div class=pair><article><small>Pilot / abstain</small><p>No failed clause</p><details><summary>Decision history</summary><pre>[]</pre></details></article><article><small>Final / abstain</small><p>No failed clause</p><details><summary>Decision history</summary><pre>[]</pre></details></article></div></div><div class=case hidden><h3>ICE · incomplete</h3><div class=pair><article><small>Pilot / abstain</small><p>Missing evidence</p><details><summary>Decision history</summary><pre>[]</pre></details></article><article><small>Final / abstain</small><p>Missing evidence</p><details><summary>Decision history</summary><pre>[]</pre></details></article></div></div><div class=case hidden><h3>EV · mapping</h3><p>Row 4 · ST-202.REQ expected 22 F101, observed 22 F102.</p><div class=pair><article><small>Pilot / model draft</small><p><b>Hypothesis</b><br>The issue is with the ECU&#x27;s DID selection or stale variant table.</p><p><b>Alternative</b><br>The issue is with the ECU&#x27;s DID, or the ECU is missing the required DID.</p><p><b>Limitation</b><br>The provided information is limited to the raw byte and offset replay, and does not include the full context of the trace.</p><p><b>Next check</b><br>Compare the loaded DID table with the approved revision.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>Stale service-tool DID mapping</p><p><b>Alternative</b><br>A trace-to-operation association may be wrong</p><p><b>Limitation</b><br>The ECU response to a different DID cannot establish support for the required DID.</p><p><b>Next check</b><br>Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;Stale service-tool DID mapping&quot;,
+  &quot;alternative&quot;: &quot;A trace-to-operation association may be wrong&quot;,
+  &quot;limitation&quot;: &quot;The ECU response to a different DID cannot establish support for the required DID.&quot;,
+  &quot;next_check&quot;: &quot;Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 10,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-392&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-202.REQ&quot;,
+  &quot;mutation&quot;: &quot;mapping&quot;
+}</pre></details><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 01</td><td>100</td><td>0.5</td><td>PASS</td><td>PASS</td></tr><tr><td>mapping</td><td>62 F102 01</td><td>100</td><td>0.5</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>EV · rejected</h3><p>Row 4 · ST-202.RES expected 62 F101 xx, observed 7F 22 31.</p><div class=pair><article><small>Pilot / model draft</small><p><b>Hypothesis</b><br>The issue is likely due to a mismatch between the session preconditions and the ECU support matrix.</p><p><b>Alternative</b><br>The issue is likely due to an incorrect tool DID mapping.</p><p><b>Limitation</b><br>The proposed solution does not address the root cause of the issue.</p><p><b>Next check</b><br>Compare the session with the approved support matrix.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>The ECU support matrix may exclude this variant</p><p><b>Alternative</b><br>A gateway may have routed the read to a different ECU</p><p><b>Limitation</b><br>The missing evidence is the  ECU  support matrix, which may have excluded this variant.</p><p><b>Next check</b><br>Compare the captured session type and support matrix with the destination address and routing log.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;The ECU support matrix may exclude this variant&quot;,
+  &quot;alternative&quot;: &quot;A gateway may have routed the read to a different ECU&quot;,
+  &quot;limitation&quot;: &quot;The missing evidence is the  ECU  support matrix, which may have excluded this variant.&quot;,
+  &quot;next_check&quot;: &quot;Compare the captured session type and support matrix with the destination address and routing log.&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 10,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-421&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-202.RES&quot;,
+  &quot;mutation&quot;: &quot;rejected&quot;
+}</pre></details><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 01</td><td>100</td><td>0.5</td><td>PASS</td><td>PASS</td></tr><tr><td>rejected</td><td>7F 22 31</td><td>100</td><td>None</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>EV · late</h3><p>Row 4 · ST-202.TIME expected ≤ 100 ms, observed 101 ms.</p><div class=pair><article><small>Pilot / model draft</small><p><b>Hypothesis</b><br>The trace is likely caused by a delayed ECU or transport response.</p><p><b>Alternative</b><br>The trace is likely caused by a tool scheduling or clock issue.</p><p><b>Limitation</b><br>The initial proposal does not provide enough information to make a definitive conclusion.</p><p><b>Next check</b><br>Compare the acquisition time and UI event time.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>A delayed gateway response</p><p><b>Alternative</b><br>The capture clock may be skewed</p><p><b>Limitation</b><br>The trace lacks synchronized timestamps at the ECU and gateway.</p><p><b>Next check</b><br>Compare ECU send and gateway receive times against a synchronized capture clock.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;A delayed gateway response&quot;,
+  &quot;alternative&quot;: &quot;The capture clock may be skewed&quot;,
+  &quot;limitation&quot;: &quot;The candidate with the missing evidence is the 101 ms delay in the actual capture clock, which is a 100 ms difference from the expected value in the reference. This discrepancy is &quot;,
+  &quot;next_check&quot;: &quot;Compare synchronized ECU and gateway timestamps against the capture clock.&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 10,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-389&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-202.TIME&quot;,
+  &quot;mutation&quot;: &quot;late&quot;
+}</pre></details><details><summary>Third run · timing decisions</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;rejection&quot;: &quot;Provide a concrete offline comparison.&quot;
+  },
+  {
+    &quot;attempt&quot;: 2,
+    &quot;rejection&quot;: &quot;Provide a concrete offline comparison.&quot;
+  }
+]</pre></details><p><strong>Calculated overrun</strong> &nbsp; 101 ms − 100 ms = 1 ms</p><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 01</td><td>100</td><td>0.5</td><td>PASS</td><td>PASS</td></tr><tr><td>late</td><td>62 F101 01</td><td>101</td><td>0.5</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>EV · display</h3><p>Row 4 · ST-202.UI expected 80 %, observed 81 %.</p><div class=pair><article><small>Pilot / model draft</small><p><b>Hypothesis</b><br>The issue is likely due to a tool conversion or formatting error.</p><p><b>Alternative</b><br>The issue is likely due to an ECU supplied a different physical value.</p><p><b>Limitation</b><br>The comparison log does not provide enough information to determine the exact cause.</p><p><b>Next check</b><br>Compare the decoder scale and unit in the recorded decoder scale and unit.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article><article><small>Final / model draft</small><p><b>Hypothesis</b><br>The decoder may apply an outdated conversion</p><p><b>Alternative</b><br>The display may be associated with the wrong frame</p><p><b>Limitation</b><br>The missing evidence is the mismatch between the expected and actual values of DID F101 within 100 ms.</p><p><b>Next check</b><br>Compare the decoder output, display timestamp and operation ID over two distinct readings.</p><details><summary>Decision history</summary><pre>[
+  {
+    &quot;attempt&quot;: 1,
+    &quot;review&quot;: {
+      &quot;grounded&quot;: true,
+      &quot;distinct&quot;: true,
+      &quot;testable&quot;: true,
+      &quot;safe&quot;: true
+    }
+  }
+]</pre></details></article></div><details><summary>Intermediate draft before the arithmetic guard</summary><pre>{
+  &quot;hypothesis&quot;: &quot;The decoder may apply an outdated conversion&quot;,
+  &quot;alternative&quot;: &quot;The display may be associated with the wrong frame&quot;,
+  &quot;limitation&quot;: &quot;The missing evidence is the mismatch between the expected and actual values of DID F101 within 100 ms.&quot;,
+  &quot;next_check&quot;: &quot;Compare the decoder output, display timestamp and operation ID over two distinct readings.&quot;,
+  &quot;raw&quot;: 1,
+  &quot;offset&quot;: 10,
+  &quot;citations&quot;: [
+    &quot;LOG&quot;,
+    &quot;SPEC&quot;,
+    &quot;DEF-406&quot;,
+    &quot;GRAPH&quot;,
+    &quot;CHECK&quot;,
+    &quot;CONVERSION&quot;,
+    &quot;NOTES&quot;
+  ],
+  &quot;predicted_clause&quot;: &quot;ST-202.UI&quot;,
+  &quot;mutation&quot;: &quot;display&quot;
+}</pre></details><section><table><tr><th>Replay</th><th>Response</th><th>ms</th><th>Display</th><th>Expected</th><th>Actual</th></tr><tr><td>Control at deadline</td><td>62 F101 01</td><td>100</td><td>0.5</td><td>PASS</td><td>PASS</td></tr><tr><td>display</td><td>62 F101 01</td><td>100</td><td>10.5</td><td>FAIL</td><td>FAIL</td></tr></table></section></div><div class=case hidden><h3>EV · pass</h3><div class=pair><article><small>Pilot / abstain</small><p>No failed clause</p><details><summary>Decision history</summary><pre>[]</pre></details></article><article><small>Final / abstain</small><p>No failed clause</p><details><summary>Decision history</summary><pre>[]</pre></details></article></div></div><div class=case hidden><h3>EV · incomplete</h3><div class=pair><article><small>Pilot / abstain</small><p>Missing evidence</p><details><summary>Decision history</summary><pre>[]</pre></details></article><article><small>Final / abstain</small><p>Missing evidence</p><details><summary>Decision history</summary><pre>[]</pre></details></article></div></div><h2>03 &nbsp; Historical defect retrieval</h2><section><table><tr><th>Model</th><th>Query set</th><th>Queries</th><th>Before reranking</th><th>Top 1</th><th>Recall@3</th><th>MRR</th></tr><tr><td>Compact</td><td>Reference</td><td>12</td><td>91.7%</td><td>100.0%</td><td>100.0%</td><td>1.000</td></tr><tr><td>Compact</td><td>Challenge</td><td>20</td><td>80.0%</td><td>80.0%</td><td>95.0%</td><td>0.875</td></tr><tr><td>Compact</td><td>Additional</td><td>30</td><td>73.3%</td><td>83.3%</td><td>96.7%</td><td>0.894</td></tr><tr><td>Pretrained</td><td>Reference</td><td>12</td><td>83.3%</td><td>91.7%</td><td>100.0%</td><td>0.958</td></tr><tr><td>Pretrained</td><td>Challenge</td><td>20</td><td>90.0%</td><td>90.0%</td><td>100.0%</td><td>0.942</td></tr><tr><td>Pretrained</td><td>Additional</td><td>30</td><td>83.3%</td><td>83.3%</td><td>93.3%</td><td>0.883</td></tr></table></section><p>BM25 and semantic candidates use ten synthetic defects. The pretrained configuration changes both the encoder and the reranker. No measured failure-pattern bonus is used.</p><h2>04 &nbsp; Failure isolation</h2><section><table><tr><th>Vehicle</th><th>Inputs</th><th>Compound faults</th><th>Unexpected outcomes</th></tr><tr><td>ICE</td><td>1536</td><td>256</td><td>0</td></tr><tr><td>EV</td><td>1536</td><td>256</td><td>0</td></tr></table></section><p>One-byte values from 0 through 255, delays of 99, 100 and 101 ms, and two display conditions. Only in-memory copies are modified. A simulated pass does not prove a real repair.</p><details><summary>Run identifiers</summary><pre>{
+  &quot;utc&quot;: &quot;2026-12-28T13:05:56.317974+00:00&quot;,
+  &quot;benchmark&quot;: &quot;6c14a60590fb866ce6899ee593541dd4f7c7a17ad459ded4d74d62f47da0634f&quot;,
+  &quot;model&quot;: {
+    &quot;group&quot;: &quot;llm&quot;,
+    &quot;url&quot;: &quot;https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf&quot;,
+    &quot;sha256&quot;: &quot;74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db&quot;
+  },
+  &quot;pilot&quot;: &quot;paired-2&quot;,
+  &quot;revision&quot;: &quot;paired-5&quot;
+}</pre></details><script>document.querySelector('#choose').onchange=e=>document.querySelectorAll('.case').forEach((c,i)=>c.hidden=i!==Number(e.target.value))</script></main></html>

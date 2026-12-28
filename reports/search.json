@@ -1,0 +1,1049 @@
+{
+  "dataset": "5de5b44e05a0e56a3a824c7a20efd17c6b0c52978ef0653a777788930005714d",
+  "results": {
+    "Compact": {
+      "Reference": {
+        "queries": [
+          {
+            "ecu": "ECM",
+            "query": "timeout",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "delayed logging response",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "controller refuses identifier",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 2,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "NRC 31",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "P0562",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "P0562 reset",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "stale identifier lookup",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "wrong variant table",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "display multiplier error",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "gauge doubled",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "DEF-214",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "DEF-406",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          }
+        ],
+        "top1": 1.0,
+        "before_top1": 0.9166666666666666,
+        "recall3": 1.0,
+        "mrr": 1.0
+      },
+      "Challenge": {
+        "queries": [
+          {
+            "ecu": "ECM",
+            "query": "A parameter vanished following the service software refresh",
+            "expected": "DEF-214",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "outdated DID list selected by scan client",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "ECM returned 7F 22 31 for a valid data item",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "valid read denied by battery controller",
+            "expected": "DEF-421",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "request completed after the allowed window",
+            "expected": "DEF-172",
+            "rank": null,
+            "before": null,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "data capture slows down replies",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "engineering units inconsistent with the payload",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "screen percentage shows twice the charge",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "module reboots during supply sag",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "voltage dips when starting",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "read interrupted by deadline under load",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "app uses obsolete identifier for charge field",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "displayed measurement differs from raw byte",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "recorded charge appears doubled in UI",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "rejected supported data identifier",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "negative response NRC 31 on approved read",
+            "expected": "DEF-421",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "P0562 following reset",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "undervoltage during startup",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "incorrect parameter mapping after update",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "timeout while logging a snapshot",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          }
+        ],
+        "top1": 0.8,
+        "before_top1": 0.8,
+        "recall3": 0.95,
+        "mrr": 0.875
+      },
+      "Additional": {
+        "queries": [
+          {
+            "ecu": "BMS",
+            "query": "SoC on the dashboard is double the decoded percentage",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Tester still sends a retired data identifier after the upgrade",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "ECU denies access to a valid identifier with out of range NRC",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Reads time out if trace recording is enabled",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "When the controller boots the supply rail briefly sags",
+            "expected": "DEF-470",
+            "rank": null,
+            "before": null,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "The rendered number does not agree with the conversion formula",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Lookup table points to the previous software variant",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "A known supported parameter returns request out of range",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 2,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Reply arrives late while we are collecting a capture",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Supply brownout resets the module",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Signal value rendered with incorrect scale in tool",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 2,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Update left an old DID address in the client table",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "ECU issues negative response 31 for supported read",
+            "expected": "DEF-421",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Sampling the log adds excessive latency to responses",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "P0562 at key on",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "The user interface converts the physical units incorrectly",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "The client selects a stale DID from its database",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Read is rejected despite support in this calibration",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Battery telemetry unavailable before the deadline",
+            "expected": "DEF-389",
+            "rank": 3,
+            "before": 3,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Module restarts with low voltage recorded",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Gauge indicates two times the state of charge",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Application request uses wrong DID for the selected variant",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Valid parameter gets NRC 31 instead of a positive reply",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Slow parameter read under heavy recorder load",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Battery management controller detects low voltage during ignition",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Raw data looks right but formatted reading is off",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 2,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Scan program asks for an obsolete signal identifier",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Controller refuses a parameter it should know",
+            "expected": "DEF-188",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Battery information times out during logging",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "P0562 and spontaneous reboot of engine controller",
+            "expected": "DEF-310",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-188"
+          }
+        ],
+        "top1": 0.8333333333333334,
+        "before_top1": 0.7333333333333333,
+        "recall3": 0.9666666666666667,
+        "mrr": 0.8944444444444444
+      }
+    },
+    "Pretrained": {
+      "Reference": {
+        "queries": [
+          {
+            "ecu": "ECM",
+            "query": "timeout",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "delayed logging response",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "controller refuses identifier",
+            "expected": "DEF-188",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "NRC 31",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "P0562",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "P0562 reset",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "stale identifier lookup",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "wrong variant table",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "display multiplier error",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "gauge doubled",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "DEF-214",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "DEF-406",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 2,
+            "top": "DEF-406"
+          }
+        ],
+        "top1": 0.9166666666666666,
+        "before_top1": 0.8333333333333334,
+        "recall3": 1.0,
+        "mrr": 0.9583333333333334
+      },
+      "Challenge": {
+        "queries": [
+          {
+            "ecu": "ECM",
+            "query": "A parameter vanished following the service software refresh",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "outdated DID list selected by scan client",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "ECM returned 7F 22 31 for a valid data item",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "valid read denied by battery controller",
+            "expected": "DEF-421",
+            "rank": 3,
+            "before": 3,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "request completed after the allowed window",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "data capture slows down replies",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "engineering units inconsistent with the payload",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "screen percentage shows twice the charge",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "module reboots during supply sag",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "voltage dips when starting",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "read interrupted by deadline under load",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "app uses obsolete identifier for charge field",
+            "expected": "DEF-392",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "displayed measurement differs from raw byte",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "recorded charge appears doubled in UI",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "rejected supported data identifier",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "negative response NRC 31 on approved read",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "P0562 following reset",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "undervoltage during startup",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "incorrect parameter mapping after update",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "timeout while logging a snapshot",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          }
+        ],
+        "top1": 0.9,
+        "before_top1": 0.9,
+        "recall3": 1.0,
+        "mrr": 0.9416666666666667
+      },
+      "Additional": {
+        "queries": [
+          {
+            "ecu": "BMS",
+            "query": "SoC on the dashboard is double the decoded percentage",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Tester still sends a retired data identifier after the upgrade",
+            "expected": "DEF-214",
+            "rank": 2,
+            "before": 1,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "ECU denies access to a valid identifier with out of range NRC",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Reads time out if trace recording is enabled",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "When the controller boots the supply rail briefly sags",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "The rendered number does not agree with the conversion formula",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Lookup table points to the previous software variant",
+            "expected": "DEF-392",
+            "rank": null,
+            "before": null,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "A known supported parameter returns request out of range",
+            "expected": "DEF-188",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Reply arrives late while we are collecting a capture",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Supply brownout resets the module",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Signal value rendered with incorrect scale in tool",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Update left an old DID address in the client table",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "ECU issues negative response 31 for supported read",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 2,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Sampling the log adds excessive latency to responses",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "P0562 at key on",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "The user interface converts the physical units incorrectly",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "The client selects a stale DID from its database",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Read is rejected despite support in this calibration",
+            "expected": "DEF-188",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-188"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Battery telemetry unavailable before the deadline",
+            "expected": "DEF-389",
+            "rank": 2,
+            "before": 2,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Module restarts with low voltage recorded",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Gauge indicates two times the state of charge",
+            "expected": "DEF-406",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-406"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Application request uses wrong DID for the selected variant",
+            "expected": "DEF-214",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Valid parameter gets NRC 31 instead of a positive reply",
+            "expected": "DEF-421",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-421"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Slow parameter read under heavy recorder load",
+            "expected": "DEF-172",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-172"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Battery management controller detects low voltage during ignition",
+            "expected": "DEF-470",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-470"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Raw data looks right but formatted reading is off",
+            "expected": "DEF-229",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-229"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Scan program asks for an obsolete signal identifier",
+            "expected": "DEF-392",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-392"
+          },
+          {
+            "ecu": "ECM",
+            "query": "Controller refuses a parameter it should know",
+            "expected": "DEF-188",
+            "rank": null,
+            "before": null,
+            "top": "DEF-214"
+          },
+          {
+            "ecu": "BMS",
+            "query": "Battery information times out during logging",
+            "expected": "DEF-389",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-389"
+          },
+          {
+            "ecu": "ECM",
+            "query": "P0562 and spontaneous reboot of engine controller",
+            "expected": "DEF-310",
+            "rank": 1,
+            "before": 1,
+            "top": "DEF-310"
+          }
+        ],
+        "top1": 0.8333333333333334,
+        "before_top1": 0.8333333333333334,
+        "recall3": 0.9333333333333333,
+        "mrr": 0.8833333333333333
+      }
+    }
+  }
+}

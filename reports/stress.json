@@ -1,0 +1,12 @@
+{
+  "ICE": {
+    "total": 1536,
+    "dual": 256,
+    "failures": 0
+  },
+  "EV": {
+    "total": 1536,
+    "dual": 256,
+    "failures": 0
+  }
+}

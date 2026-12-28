@@ -1,0 +1,576 @@
+{
+  "requirement": {
+    "id": "ST-101",
+    "revision": "3",
+    "vehicle": "ICE",
+    "ecu": "ECM",
+    "variant": "ICE-A",
+    "software": "4.2",
+    "label": "ECM parameter",
+    "did": "F101",
+    "limit_ms": 100,
+    "scale": 1,
+    "offset": 0,
+    "unit": "counts",
+    "negative_did": "F102",
+    "negative_nrc": "31"
+  },
+  "session_id": "ICE-DEMO-001",
+  "defect": "Cannot read ECM parameter after tool update. The second read shows no value.",
+  "status": "FAIL",
+  "first": {
+    "exchange": {
+      "row": 6,
+      "did": "F102",
+      "start": 1.5,
+      "pending_rows": [],
+      "nrc": "31",
+      "end_row": 7,
+      "response": "7F 22 31",
+      "ms": 100.0
+    },
+    "checks": [
+      {
+        "clause": "ST-101.REQ",
+        "expected": "22 F101",
+        "actual": "22 F102",
+        "verdict": "FAIL"
+      },
+      {
+        "clause": "ST-101.RES",
+        "expected": "62 F101 xx",
+        "actual": "7F 22 31",
+        "verdict": "UNKNOWN"
+      },
+      {
+        "clause": "ST-101.TIME",
+        "expected": "≤ 100 ms",
+        "actual": "100 ms",
+        "verdict": "UNKNOWN"
+      },
+      {
+        "clause": "ST-101.UI",
+        "expected": "Valid payload required",
+        "actual": "Missing",
+        "verdict": "UNKNOWN"
+      }
+    ],
+    "verdict": "FAIL"
+  },
+  "transactions": [
+    {
+      "exchange": {
+        "row": 4,
+        "did": "F101",
+        "start": 1.3,
+        "pending_rows": [],
+        "echo": "F101",
+        "raw": 66,
+        "end_row": 5,
+        "response": "62 F1 01 42",
+        "ms": 100.0
+      },
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 42",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "100 ms",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "66 counts",
+          "actual": "66 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "exchange": {
+        "row": 6,
+        "did": "F102",
+        "start": 1.5,
+        "pending_rows": [],
+        "nrc": "31",
+        "end_row": 7,
+        "response": "7F 22 31",
+        "ms": 100.0
+      },
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F102",
+          "verdict": "FAIL"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "7F 22 31",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "100 ms",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "Valid payload required",
+          "actual": "Missing",
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "verdict": "FAIL"
+    }
+  ],
+  "pattern": "mapping",
+  "summary": "Row 6 · ST-101.REQ expected 22 F101, observed 22 F102.",
+  "history": [
+    {
+      "id": "DEF-214",
+      "ecu": "ECM",
+      "symptom": "Parameter unavailable after update. Wrong identifier mapping in service tool.",
+      "signature": "mapping",
+      "resolution": "Restored the variant-specific DID table and verified the outgoing request.",
+      "similarity": 0.951,
+      "pattern_match": true,
+      "score": 0.973
+    },
+    {
+      "id": "DEF-188",
+      "ecu": "ECM",
+      "symptom": "Supported data identifier rejected with NRC 31 for this software variant.",
+      "signature": "rejected",
+      "resolution": "Aligned the diagnostic specification with the installed ECU revision.",
+      "similarity": 0.541,
+      "pattern_match": false,
+      "score": 0.298
+    }
+  ],
+  "context": "Row 6 · ST-101.REQ expected 22 F101, observed 22 F102. Prior case DEF-214: Restored the variant-specific DID table and verified the outgoing request.",
+  "hypotheses": [
+    {
+      "rank": 1,
+      "title": "Tool DID selection or stale variant table",
+      "support": "Tool action links to F102, expected F101.",
+      "counter": "The loaded mapping version was not captured.",
+      "review": "Compare the loaded DID table with the approved revision."
+    },
+    {
+      "rank": 2,
+      "title": "ECU lacks the required DID",
+      "support": "A read failed in the reported operation.",
+      "counter": "The correct DID passed in the same session.",
+      "review": "Check a same-session read of the intended DID."
+    }
+  ],
+  "tests": [
+    {
+      "id": "ST-101-01",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Positive read",
+      "exchange": {
+        "did": "F101",
+        "ms": 50,
+        "echo": "F101",
+        "raw": 66,
+        "response": "62 F101 42"
+      },
+      "display": 66,
+      "negative": false,
+      "expected": "PASS",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 42",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "50 ms",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "66 counts",
+          "actual": "66 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "id": "ST-101-02",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Negative DID",
+      "exchange": {
+        "did": "F102",
+        "ms": 50,
+        "nrc": "31",
+        "response": "7F 22 31"
+      },
+      "display": null,
+      "negative": true,
+      "expected": "PASS",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F102",
+          "actual": "22 F102",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "7F 22 31",
+          "actual": "7F 22 31",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "50 ms",
+          "verdict": "PASS"
+        }
+      ],
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "id": "ST-101-03",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Below deadline",
+      "exchange": {
+        "did": "F101",
+        "ms": 99,
+        "echo": "F101",
+        "raw": 1,
+        "response": "62 F101 01"
+      },
+      "display": 1,
+      "negative": false,
+      "expected": "PASS",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 01",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "99 ms",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "1 counts",
+          "actual": "1 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "id": "ST-101-04",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "At deadline",
+      "exchange": {
+        "did": "F101",
+        "ms": 100,
+        "echo": "F101",
+        "raw": 1,
+        "response": "62 F101 01"
+      },
+      "display": 1,
+      "negative": false,
+      "expected": "PASS",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 01",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "100 ms",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "1 counts",
+          "actual": "1 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "id": "ST-101-05",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Above deadline",
+      "exchange": {
+        "did": "F101",
+        "ms": 101,
+        "echo": "F101",
+        "raw": 1,
+        "response": "62 F101 01"
+      },
+      "display": 1,
+      "negative": false,
+      "expected": "FAIL",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 01",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "101 ms",
+          "verdict": "FAIL"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "1 counts",
+          "actual": "1 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "actual": "FAIL",
+      "matched": true
+    },
+    {
+      "id": "ST-101-06",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Minimum byte",
+      "exchange": {
+        "did": "F101",
+        "ms": 50,
+        "echo": "F101",
+        "raw": 0,
+        "response": "62 F101 00"
+      },
+      "display": 0,
+      "negative": false,
+      "expected": "PASS",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 00",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "50 ms",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "0 counts",
+          "actual": "0 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "id": "ST-101-07",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Maximum byte",
+      "exchange": {
+        "did": "F101",
+        "ms": 50,
+        "echo": "F101",
+        "raw": 255,
+        "response": "62 F101 FF"
+      },
+      "display": 255,
+      "negative": false,
+      "expected": "PASS",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 FF",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "50 ms",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "255 counts",
+          "actual": "255 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "actual": "PASS",
+      "matched": true
+    },
+    {
+      "id": "ST-101-08",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Incorrect display",
+      "exchange": {
+        "did": "F101",
+        "ms": 50,
+        "echo": "F101",
+        "raw": 66,
+        "response": "62 F101 42"
+      },
+      "display": 67,
+      "negative": false,
+      "expected": "FAIL",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 42",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "50 ms",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "66 counts",
+          "actual": "67 counts",
+          "verdict": "FAIL"
+        }
+      ],
+      "actual": "FAIL",
+      "matched": true
+    },
+    {
+      "id": "ST-101-09",
+      "requirement": "ST-101",
+      "revision": "3",
+      "kind": "Replay mapping",
+      "exchange": {
+        "did": "F102",
+        "ms": 50,
+        "response": "7F 22 31",
+        "nrc": "31"
+      },
+      "display": null,
+      "negative": false,
+      "expected": "FAIL",
+      "source": "DEF-214",
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F102",
+          "verdict": "FAIL"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "7F 22 31",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "≤ 100 ms",
+          "actual": "50 ms",
+          "verdict": "UNKNOWN"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "Valid payload required",
+          "actual": "Missing",
+          "verdict": "UNKNOWN"
+        }
+      ],
+      "actual": "FAIL",
+      "matched": true
+    }
+  ],
+  "notes": [],
+  "mode": "Local evidence",
+  "elapsed_ms": 0.267
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420"><rect width="960" height="420" fill="white"/>
+        <g font-family="DejaVu Sans" font-size="42" fill="#112c42"><text x="60" y="70">ECM    /    Harness record</text>
+        <path d="M100 208 H848" stroke="#0b8274" stroke-width="7"/>
+            <circle cx="100" cy="208" r="10"/><circle cx="848" cy="208" r="10"/>
+            <text x="60" y="159">ECM</text><text x="710" y="159">X14</text>
+            <text x="60" y="290">Circuit: L21</text><text x="60" y="384" font-size="25">SYNTHETIC TRAINING    /    ICE-A    /    4.2</text></g></svg>

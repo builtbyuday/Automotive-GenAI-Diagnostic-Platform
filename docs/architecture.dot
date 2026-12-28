@@ -1,0 +1,17 @@
+digraph autodiag {
+graph [bgcolor="#f3f7f9", pad=.35, nodesep=.4,ranksep=.45, fontname="Helvetica",label="AutoDiag AI   /   Read-only diagnostic flow",labelloc=t,fontsize=20,fontcolor="#163248"]
+node [shape=box,style="filled,rounded",fillcolor="white",color="#bcd2db",margin=".18,.13",fontname="Helvetica",fontcolor="#143447"]
+edge [color="#417182",fontname="Helvetica",fontsize=10,arrowsize=.7]
+ui [label="Browser or Streamlit"]
+api [label="Loopback API  /  bearer check",fillcolor="#143447",fontcolor="white"]
+logs [label="CSV + ASC + DBC\nSignal samples"]
+uds [label="UDS JSON\nFaults, NRCs and timing"]
+ctx [label="Vehicle, ECU and fault correlation",fillcolor="#c8efe6"]
+rag [label="Page ranking\nLocal or ChromaDB"]
+manual [label="Training manual index\nOptional PDF excerpts"]
+review [label="Evidence summary and review gate",fillcolor="#c8efe6"]
+cloud [label="Optional OpenAI or Gemini\nSelect exact source sentences"]
+store [label="SQLite history + audit"]
+out [label="Dashboard, JSON and print"]
+ui->api;api->logs;api->uds;logs->ctx;uds->ctx;ctx->rag;manual->rag;rag->review;rag->cloud [style=dashed,label="training text only"];cloud->review [style=dashed];review->store;review->out
+}

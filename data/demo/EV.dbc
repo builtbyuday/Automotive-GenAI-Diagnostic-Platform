@@ -1,0 +1,7 @@
+VERSION "Synthetic"
+BS_:
+BU_: BMS VCU
+BO_ 1536 Battery: 4 BMS
+ SG_ Charge : 0|8@1+ (0.5,0) [0|100] "%" VCU
+ SG_ Current : 8|16@1- (0.1,0) [-3276|3276] "A" VCU
+ SG_ Temperature : 24|8@1+ (1,-40) [-40|215] "degC" VCU

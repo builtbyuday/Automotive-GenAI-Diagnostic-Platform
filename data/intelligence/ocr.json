@@ -1,0 +1,6 @@
+{
+  "51f7493230e0755c731af0338658b8197e77ab3c7953e170bb7230842d29b0a7": "ECM / Parameter readout\nRequested DID: F102\nResult: NRC 31\n\nSYNTHETIC TRAINING / ICE-A / 4.2\n",
+  "6ee574bbcd17dbb2f881d74048e63081c73025a53f205e1ae2bb1f82267016f1": "ECM / Harness record\n\nECM X14\na)\n\nCircuit: L21\n\nSYNTHETIC TRAINING / ICE-A / 4.2\n",
+  "ef395840cc240536650b71acfe5d425a1a369ec010f68d6bfd49d8c6ad6f770b": "BMS / Parameter readout\nDisplayed charge: 160 %\nRaw byte: AO\n\nSYNTHETIC TRAINING / EV-A / 4.2\n",
+  "53b883cc03832102357f5177753834ac5a2c37671102c9e677dab4aabcafc02e": "BMS / Harness record\n\nBMS X52\na)\n\nCircuit: L44\n\nSYNTHETIC TRAINING / EV-A / 4.2\n"
+}

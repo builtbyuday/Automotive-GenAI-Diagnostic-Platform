@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoDiag AI • Investigation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#172d40;font:15px/1.55 system-ui}header{background:#102836;color:white;padding:18px 4%;display:flex;align-items:center;gap:20px}header b{font-size:21px}header span{color:#86e2cc}header select{margin-left:auto;width:auto;max-width:42%}main{max-width:1400px;margin:auto;padding:24px 4%;display:grid;grid-template-columns:292px 1fr;gap:22px}
+aside,article{background:white;border:1px solid #dce4ea;border-radius:14px;padding:21px;min-width:0}aside{align-self:start}section{min-width:0}article{margin-bottom:15px}h1,h2,p{margin:0 0 12px}h1{font-size:25px}h2{font-size:17px}label,small{display:block;color:#476070;font-size:13px}label{margin-bottom:12px;font-weight:600}input,select,textarea,button{font:inherit;border:1px solid #cdd9df;width:100%;padding:9px;border-radius:7px;background:white;color:inherit}input[type=checkbox]{width:auto}textarea{resize:vertical}button{background:#006c62;color:white;font-weight:600;cursor:pointer}button:disabled{opacity:.6}summary{cursor:pointer;color:#006c62;font-weight:600}details{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px;text-align:left;border-bottom:1px solid #e7eef0}th{color:#526975}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:#eff6f6;border-radius:8px;padding:12px;min-width:0}.tile b{font-size:20px}svg{width:100%;height:56px}.tag{font-size:12px;font-weight:700;color:#006c62;letter-spacing:1px;text-transform:uppercase}.warn{color:#924316}#error{overflow-wrap:anywhere}.links{display:flex;gap:8px;margin-top:12px}.links button{background:white;color:#125963}article{overflow:auto;overflow-wrap:anywhere}a{color:#006c62}
+@media(max-width:860px){main{display:block}aside{margin-bottom:15px}.grid{grid-template-columns:1fr}header span{display:none}}
+@media print{aside,header,.links{display:none}main{display:block}article{break-inside:avoid}details>*{display:block}}
+</style>
+<header><a style="color:white" href="/">Service tool desk</a><b>AutoDiag AI</b><span>Passenger vehicles &nbsp; / &nbsp; Read only</span><select id="history" aria-label="Recent investigations"><option>Recent investigations</option></select></header>
+<main><aside><h2>Investigation setup</h2>
+<label>Vehicle and ECU<select id="vehicle"><option value="ICE">Petrol · ECM</option><option value="EV">Electric · BMS</option></select></label>
+<label><input id="demo" type="checkbox" checked> Use synthetic demo logs</label>
+<div id="uploads" hidden><label><input type="checkbox" id="aligned"> Logs share a time base</label><label>CAN trace<input type="file" id="can" accept=".asc,.csv"></label><label>Signal definitions<input type="file" id="dbc" accept=".dbc"></label><label>UDS session<input type="file" id="uds" accept=".json"></label></div>
+<label>Fault code<input id="code" placeholder="Auto from UDS" maxlength="5"></label>
+<label>Question<textarea rows="3" id="question" placeholder="What does P0301 mean?"></textarea></label>
+<details><summary>Additional evidence</summary><label>Trusted text PDF (requires pypdf)<input type="file" id="pdf" accept=".pdf"></label><small>Use only a manual applicable to the selected ECU. Excerpts are unverified.</small></details>
+<label>Answer source<select id="provider"><option value="offline">Local evidence</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option></select></label>
+<small>Cloud mode sends the question and matching training text to the selected provider. Results are saved locally.</small>
+<label style="margin-top:12px"><input type="checkbox" id="approve"> I approve showing the evidence request</label>
+<button id="run">Analyze session</button><p id="error" class="warn" role="alert"></p>
+<small>Training only. No ECU connection or repair authorization.</small></aside>
+<section><div id="out"><article><div class="tag">Diagnostic workspace</div><h1>Trace a fault from log to manual</h1><p>Start with the petrol ECM session to investigate a cylinder misfire, or select the electric BMS session to review a battery monitor flag.</p><div class="grid"><div class="tile"><b>01</b><br>Decode CAN signals</div><div class="tile"><b>02</b><br>Match UDS responses</div><div class="tile"><b>03</b><br>Review cited evidence</div></div></article></div><div class="links" hidden id="links"><button id="save">Download JSON</button><button onclick="window.print()">Print / Save PDF</button></div></section></main>
+<script>
+const el=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+if(location.hash)sessionStorage.setItem('access',location.hash.slice(1))
+window.history.replaceState(null,'','/diagnostics')
+let cases=[],current
+async function api(path,data){
+ let r=await fetch(path,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+sessionStorage.getItem('access'),'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(r.status===413)throw Error('Maximum request size is 3 MB')
+ let j=await r.json();if(!r.ok)throw Error(j.error);return j
+}
+function table(head,rows){return '<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>'}
+function plot(name,points){
+ let v=points.map(p=>p[2]),low=Math.min(...v),high=Math.max(...v),t=points[0][0],dt=points.at(-1)[0]-t||1
+ let line=points.map(p=>[(p[0]-t)*196/dt+2,52-47*(p[2]-low)/(high-low||1)].join(',')).join(' ')
+ return '<div class="tile"><small>'+esc(name)+'</small><b>'+v.at(-1)+' '+esc(points[0][3])+'</b><svg viewBox="0 0 200 56"><polyline points="'+line+'" stroke="#00877a" stroke-width="2.5" fill="none"/></svg><small>Range '+low+' – '+high+' · '+v.length+' samples</small></div>'
+}
+function show(r){
+ current=r;el('links').style.display='flex'
+ let groups=new Map()
+ r.signals.forEach(p=>{if(!groups.has(p[1]))groups.set(p[1],[]);groups.get(p[1]).push(p)})
+ el('out').innerHTML='<article><div class="tag">'+esc(r.vehicle+' / '+r.ecu+' · '+r.provider+' · '+r.retrieval)+'</div><h1>'+esc((r.code||'Manual search')+'  '+(r.observed?'· Recorded':'· Inquiry'))+'</h1><p>'+esc(r.answer)+'</p><p><b>Evidence request</b> &nbsp;'+esc(r.next)+'</p>'+r.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')+'<small>'+esc(r.created+' · '+r.elapsed_ms+' ms · '+r.steps.join(' → '))+'</small></article>'+
+ '<article><h2>CAN signals · '+r.frames+' frames</h2><div class="grid">'+Array.from(groups,([k,p])=>plot(k,p)).join('')+'</div><small>Time in seconds · '+r.unmapped+' unmapped frames</small></article>'+
+ '<article><h2>Fault records</h2>'+r.nearby.map(x=>'<p>'+esc(x)+'</p>').join('')+table(['Time (s)','Raw DTC','Demo mapping','Status'],r.faults.map(f=>[f.time,f.raw,f.code,f.status]))+'<h2 style="margin-top:18px">UDS exchanges</h2>'+table(['Start (s)','Request','Response','Delay (ms)'],r.events)+'</article>'+
+ '<article><h2>Sources</h2>'+r.sources.map(s=>'<b>'+esc(s.source)+' · p. '+s.page+'</b><p>'+esc(s.text)+'</p>').join('')+'</article>'
+}
+async function recent(){cases=await api('/history');el('history').innerHTML='<option value="">Recent investigations</option>'+cases.map((r,i)=>'<option value="'+i+'">'+esc(r.created+' '+r.vehicle+' '+r.code)+'</option>').join('')}
+el('history').onchange=e=>{if(e.target.value!=='')show(cases[e.target.value])}
+el('demo').onchange=()=>el('uploads').hidden=el('demo').checked
+el('vehicle').onchange=()=>{el('aligned').checked=false;for(let id of ['code','question','can','uds','dbc','pdf'])el(id).value='';el('approve').checked=false}
+el('save').onclick=()=>{if(!current)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));a.download='case.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function run(){
+ el('run').disabled=true;el('error').textContent='';el('out').textContent='Analyzing…';el('links').style.display='none'
+ try{
+ let a={aligned:el('aligned').checked,demo:el('demo').checked,approve:el('approve').checked}
+ for(let id of ['vehicle','provider','question','code'])a[id]=el(id).value
+ for(let id of a.demo?['pdf']:['pdf','can','dbc','uds']){
+ let f=el(id).files[0];if(!f)continue;if(f.size>2000000)throw Error('Maximum file size is 2 MB')
+ a[id]=id==='pdf'?await new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=no;reader.readAsDataURL(f)}):await f.text()
+ }
+ show(await api('/analyze',a));await recent()
+ }catch(e){el('error').textContent=e.message;el('out').textContent='Check the input and try again.'}finally{el('run').disabled=false}
+}
+el('run').onclick=run;el('links').style.display='none';recent().catch(e=>el('error').textContent=e.message)
+</script></html>

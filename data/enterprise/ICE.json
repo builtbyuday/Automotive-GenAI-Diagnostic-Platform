@@ -1,0 +1,20 @@
+{
+  "key": "ST-101@3",
+  "title": "ECM parameter expects F101 within 100 ms",
+  "fields": {
+    "id": "ST-101",
+    "revision": "3",
+    "vehicle": "ICE",
+    "ecu": "ECM",
+    "variant": "ICE-A",
+    "software": "4.2",
+    "label": "ECM parameter",
+    "did": "F101",
+    "limit_ms": 100,
+    "scale": 1,
+    "offset": 0,
+    "unit": "counts",
+    "negative_did": "F102",
+    "negative_nrc": "31"
+  }
+}

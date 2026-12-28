@@ -1,0 +1,3133 @@
+{
+  "backend": "default or configured",
+  "queries": [
+    {
+      "ecu": "ECM",
+      "query": "timeout",
+      "expected": "DEF-172",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-172"
+    },
+    {
+      "ecu": "BMS",
+      "query": "delayed logging response",
+      "expected": "DEF-389",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-389"
+    },
+    {
+      "ecu": "ECM",
+      "query": "controller refuses identifier",
+      "expected": "DEF-188",
+      "rank": 1,
+      "before": 2,
+      "top": "DEF-188"
+    },
+    {
+      "ecu": "BMS",
+      "query": "NRC 31",
+      "expected": "DEF-421",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-421"
+    },
+    {
+      "ecu": "ECM",
+      "query": "P0562",
+      "expected": "DEF-310",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-310"
+    },
+    {
+      "ecu": "BMS",
+      "query": "P0562 reset",
+      "expected": "DEF-470",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-470"
+    },
+    {
+      "ecu": "ECM",
+      "query": "stale identifier lookup",
+      "expected": "DEF-214",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-214"
+    },
+    {
+      "ecu": "BMS",
+      "query": "wrong variant table",
+      "expected": "DEF-392",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-392"
+    },
+    {
+      "ecu": "ECM",
+      "query": "display multiplier error",
+      "expected": "DEF-229",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-229"
+    },
+    {
+      "ecu": "BMS",
+      "query": "gauge doubled",
+      "expected": "DEF-406",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-406"
+    },
+    {
+      "ecu": "ECM",
+      "query": "DEF-214",
+      "expected": "DEF-214",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-214"
+    },
+    {
+      "ecu": "BMS",
+      "query": "DEF-406",
+      "expected": "DEF-406",
+      "rank": 1,
+      "before": 1,
+      "top": "DEF-406"
+    }
+  ],
+  "top1": 1.0,
+  "before_top1": 0.9166666666666666,
+  "recall3": 1.0,
+  "mrr": 1.0,
+  "challenge": {
+    "queries": [
+      {
+        "ecu": "ECM",
+        "query": "A parameter vanished following the service software refresh",
+        "expected": "DEF-214",
+        "rank": 2,
+        "before": 2,
+        "top": "DEF-188"
+      },
+      {
+        "ecu": "BMS",
+        "query": "outdated DID list selected by scan client",
+        "expected": "DEF-392",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-392"
+      },
+      {
+        "ecu": "ECM",
+        "query": "ECM returned 7F 22 31 for a valid data item",
+        "expected": "DEF-188",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-188"
+      },
+      {
+        "ecu": "BMS",
+        "query": "valid read denied by battery controller",
+        "expected": "DEF-421",
+        "rank": 2,
+        "before": 2,
+        "top": "DEF-389"
+      },
+      {
+        "ecu": "ECM",
+        "query": "request completed after the allowed window",
+        "expected": "DEF-172",
+        "rank": null,
+        "before": null,
+        "top": "DEF-229"
+      },
+      {
+        "ecu": "BMS",
+        "query": "data capture slows down replies",
+        "expected": "DEF-389",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-389"
+      },
+      {
+        "ecu": "ECM",
+        "query": "engineering units inconsistent with the payload",
+        "expected": "DEF-229",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-229"
+      },
+      {
+        "ecu": "BMS",
+        "query": "screen percentage shows twice the charge",
+        "expected": "DEF-406",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-406"
+      },
+      {
+        "ecu": "ECM",
+        "query": "module reboots during supply sag",
+        "expected": "DEF-310",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-310"
+      },
+      {
+        "ecu": "BMS",
+        "query": "voltage dips when starting",
+        "expected": "DEF-470",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-470"
+      },
+      {
+        "ecu": "ECM",
+        "query": "read interrupted by deadline under load",
+        "expected": "DEF-172",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-172"
+      },
+      {
+        "ecu": "BMS",
+        "query": "app uses obsolete identifier for charge field",
+        "expected": "DEF-392",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-392"
+      },
+      {
+        "ecu": "ECM",
+        "query": "displayed measurement differs from raw byte",
+        "expected": "DEF-229",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-229"
+      },
+      {
+        "ecu": "BMS",
+        "query": "recorded charge appears doubled in UI",
+        "expected": "DEF-406",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-406"
+      },
+      {
+        "ecu": "ECM",
+        "query": "rejected supported data identifier",
+        "expected": "DEF-188",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-188"
+      },
+      {
+        "ecu": "BMS",
+        "query": "negative response NRC 31 on approved read",
+        "expected": "DEF-421",
+        "rank": 2,
+        "before": 2,
+        "top": "DEF-389"
+      },
+      {
+        "ecu": "ECM",
+        "query": "P0562 following reset",
+        "expected": "DEF-310",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-310"
+      },
+      {
+        "ecu": "BMS",
+        "query": "undervoltage during startup",
+        "expected": "DEF-470",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-470"
+      },
+      {
+        "ecu": "ECM",
+        "query": "incorrect parameter mapping after update",
+        "expected": "DEF-214",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-214"
+      },
+      {
+        "ecu": "BMS",
+        "query": "timeout while logging a snapshot",
+        "expected": "DEF-389",
+        "rank": 1,
+        "before": 1,
+        "top": "DEF-389"
+      }
+    ],
+    "top1": 0.8,
+    "before_top1": 0.8,
+    "recall3": 0.95,
+    "mrr": 0.875
+  },
+  "requested": "gguf",
+  "model": "qwen.gguf",
+  "prompt": "paired-5",
+  "benchmark_sha256": "6c14a60590fb866ce6899ee593541dd4f7c7a17ad459ded4d74d62f47da0634f",
+  "utc": "2026-12-28T13:05:56.317974+00:00",
+  "attempted": 12,
+  "received": 12,
+  "live_reports": 12,
+  "rejected": 0,
+  "fallback": 0,
+  "model_drafts": 8,
+  "median_ms": 16163.2,
+  "reports": [
+    {
+      "vehicle": "ICE",
+      "expected": "mapping",
+      "observed": "mapping",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 21842.0,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 147,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 167,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 196,
+            "usedOutputTokens": 28
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 243,
+            "usedOutputTokens": 121
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1097,
+            "usedOutputTokens": 24
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-101.REQ expected 22 F101, observed 22 F102."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-214",
+            "text": "Prior case only: Restored the variant-specific DID table and verified the outgoing request."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-101@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-101-CTRL",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 1,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "1 counts",
+                "actual": "1 counts",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-101-PROBE",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "mapping",
+            "exchange": {
+              "did": "F102",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F102",
+              "response": "62 F102 01"
+            },
+            "negative": false,
+            "display": 1,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F102",
+                "verdict": "FAIL"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 02 01",
+                "verdict": "UNKNOWN"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "UNKNOWN"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "Valid payload required",
+                "actual": "1 counts",
+                "verdict": "UNKNOWN"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "Stale service-tool DID mapping",
+          "alternative": "A trace-to-operation association may be wrong",
+          "limitation": "The ECU response to a different DID cannot establish support for the required DID.",
+          "next_check": "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.",
+          "raw": 1,
+          "offset": 10,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-214",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-101.REQ",
+          "mutation": "mapping"
+        },
+        "timing": null,
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-101.REQ expected 22 F101, observed 22 F102.",
+          "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+          "DEF-214": "Prior case only: Restored the variant-specific DID table and verified the outgoing request.",
+          "GRAPH": "8 baseline tests are linked to ST-101@3.",
+          "CHECK": {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F102",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 1,
+            "offset": 0,
+            "unit": "counts"
+          },
+          "NOTES": [
+            [
+              "Stale service-tool DID mapping",
+              "Incorrect variant selection in the tool",
+              "Outdated identifier table"
+            ],
+            [
+              "A cached operation may have queued a different request",
+              "A trace-to-operation association may be wrong"
+            ],
+            "The ECU response to a different DID cannot establish support for the required DID.",
+            "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 134.93
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.59
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.2
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 117.9
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 106.25
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.09
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.04
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 6315.49
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.16
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 5371.63
+        }
+      ]
+    },
+    {
+      "vehicle": "ICE",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 22870.2,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 147,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 167,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 197,
+            "usedOutputTokens": 28
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 246,
+            "usedOutputTokens": 135
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1099,
+            "usedOutputTokens": 25
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-101.RES expected 62 F101 xx, observed 7F 22 31."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-188",
+            "text": "Prior case only: Aligned the diagnostic specification with the installed ECU revision."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-101@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-101-CTRL",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 1,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "1 counts",
+                "actual": "1 counts",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-101-PROBE",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "rejected",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "response": "7F 22 31"
+            },
+            "negative": false,
+            "display": null,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "7F 22 31",
+                "verdict": "FAIL"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "Valid payload required",
+                "actual": "Missing",
+                "verdict": "UNKNOWN"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "The ECU support matrix may exclude this variant",
+          "alternative": "A tool connection may have selected the wrong target",
+          "limitation": "The missing evidence is the  ECU  support matrix, which may have excluded this variant.",
+          "next_check": "Compare the captured session type and support matrix with the destination address and routing log.",
+          "raw": 1,
+          "offset": 1,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-188",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-101.RES",
+          "mutation": "rejected"
+        },
+        "timing": null,
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-101.RES expected 62 F101 xx, observed 7F 22 31.",
+          "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+          "DEF-188": "Prior case only: Aligned the diagnostic specification with the installed ECU revision.",
+          "GRAPH": "8 baseline tests are linked to ST-101@3.",
+          "CHECK": {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "7F 22 31",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 1,
+            "offset": 0,
+            "unit": "counts"
+          },
+          "NOTES": [
+            [
+              "Session preconditions may be unmet",
+              "The ECU support matrix may exclude this variant",
+              "The controller may reject the active session"
+            ],
+            [
+              "A gateway may have routed the read to a different ECU",
+              "A tool connection may have selected the wrong target"
+            ],
+            "The observed request uses the expected identifier. Capture the session and routing context.",
+            "Compare the captured session type and support matrix with the destination address and routing log."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 99.51
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.47
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.17
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 84.57
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 119.52
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.33
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 7463.15
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.11
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 6733.7
+        }
+      ]
+    },
+    {
+      "vehicle": "ICE",
+      "expected": "late",
+      "observed": "late",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 28763.2,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 154,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 166,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 178,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 195,
+            "usedOutputTokens": 28
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 166,
+            "usedOutputTokens": 127
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1070,
+            "usedOutputTokens": 24
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-172",
+            "text": "Prior case only: Separated capture timestamps from the service tool scheduling delay."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-101@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-101-CTRL",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 1,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "1 counts",
+                "actual": "1 counts",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-101-PROBE",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "late",
+            "exchange": {
+              "did": "F101",
+              "ms": 101,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 1,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "101 ms",
+                "verdict": "FAIL"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "1 counts",
+                "actual": "1 counts",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "A delayed gateway response",
+          "alternative": "The capture clock may be skewed",
+          "limitation": "The trace lacks synchronized timestamps at the ECU and gateway.",
+          "next_check": "Compare ECU send and gateway receive times against a synchronized capture clock.",
+          "raw": 1,
+          "offset": 1,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-172",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-101.TIME",
+          "mutation": "late"
+        },
+        "timing": {
+          "actual_ms": 101.0,
+          "limit_ms": 100.0,
+          "overrun_ms": 1.0
+        },
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms.",
+          "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+          "DEF-172": "Prior case only: Separated capture timestamps from the service tool scheduling delay.",
+          "GRAPH": "8 baseline tests are linked to ST-101@3.",
+          "CHECK": {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "101 ms",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 1,
+            "offset": 0,
+            "unit": "counts"
+          },
+          "NOTES": [
+            [
+              "Delayed controller processing",
+              "Transport queue latency",
+              "A delayed gateway response"
+            ],
+            [
+              "The capture clock may be skewed",
+              "The recorder may have buffered the receive event"
+            ],
+            "A single clock cannot distinguish processing delays from acquisition issues.",
+            "Compare synchronized ECU and gateway timestamps against the capture clock."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 72.99
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.47
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 118.12
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.16
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 196.53
+        },
+        {
+          "action": "MCP \u00b7 expand",
+          "reason": "The first search lacked a matching pattern. Add the measured failure type.",
+          "ms": 113.41
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.16
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.08
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 9471.54
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.14
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 6769.74
+        }
+      ]
+    },
+    {
+      "vehicle": "ICE",
+      "expected": "display",
+      "observed": "display",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 23896.6,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 154,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 167,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 185,
+            "usedOutputTokens": 28
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 238,
+            "usedOutputTokens": 176
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 257,
+            "usedOutputTokens": 124
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1090,
+            "usedOutputTokens": 24
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-101.UI expected 66 counts, observed 67 counts."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-229",
+            "text": "Prior case only: Reviewed the unit conversion against the reference data."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-101@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 2,
+        "history": [
+          {
+            "attempt": 1,
+            "rejection": "Revise incomplete or incorrect prose: next_check ends mid-sentence. Use short complete sentences without numbers."
+          },
+          {
+            "attempt": 2,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-101-CTRL",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 64,
+              "echo": "F101",
+              "response": "62 F101 40"
+            },
+            "negative": false,
+            "display": 64,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 40",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "64 counts",
+                "actual": "64 counts",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-101-PROBE",
+            "requirement": "ST-101",
+            "revision": "3",
+            "kind": "display",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 64,
+              "echo": "F101",
+              "response": "62 F101 40"
+            },
+            "negative": false,
+            "display": 74,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-101.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 40",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-101.UI",
+                "expected": "64 counts",
+                "actual": "74 counts",
+                "verdict": "FAIL"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "The decoder may apply an outdated conversion",
+          "alternative": "The display may be associated with the wrong frame",
+          "limitation": "The missing evidence is the mismatch between the expected and actual counts of the decoder output.",
+          "next_check": "Compare the decoder output, display timestamp, and operation ID over two distinct readings.",
+          "raw": 64,
+          "offset": 10,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-229",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-101.UI",
+          "mutation": "display"
+        },
+        "timing": null,
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-101.UI expected 66 counts, observed 67 counts.",
+          "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+          "DEF-229": "Prior case only: Reviewed the unit conversion against the reference data.",
+          "GRAPH": "8 baseline tests are linked to ST-101@3.",
+          "CHECK": {
+            "clause": "ST-101.UI",
+            "expected": "66 counts",
+            "actual": "67 counts",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 1,
+            "offset": 0,
+            "unit": "counts"
+          },
+          "NOTES": [
+            [
+              "Incorrect display scaling",
+              "The decoder may apply an outdated conversion",
+              "A unit formatting defect"
+            ],
+            [
+              "The UI may show a cached read",
+              "The display may be associated with the wrong frame"
+            ],
+            "The incoming byte was decoded. A presentation mismatch alone does not identify a physical fault.",
+            "Compare the decoder output, display timestamp and operation ID over two distinct readings."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 84.47
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.45
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 80.92
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.26
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 91.4
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.22
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 7535.36
+        },
+        {
+          "action": "Revision",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 4937.14
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.15
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 5255.18
+        }
+      ]
+    },
+    {
+      "vehicle": "ICE",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 2168.3,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 139,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 145,
+            "usedOutputTokens": 18
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "All linked operations met the selected requirement."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-101@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "abstain",
+        "attempts": 0,
+        "history": [],
+        "pair": [],
+        "draft": null,
+        "reason": "No failed clause"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 95.73
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.51
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.17
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        }
+      ]
+    },
+    {
+      "vehicle": "ICE",
+      "expected": "incomplete",
+      "observed": "incomplete",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 2148.5,
+      "warnings": [
+        "Incomplete log or display evidence. Request missing records."
+      ],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 140,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 161,
+            "usedOutputTokens": 18
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-101.UI expected 66 counts, observed Missing."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-101@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "abstain",
+        "attempts": 0,
+        "history": [],
+        "pair": [],
+        "draft": null,
+        "reason": "Missing evidence"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 107.31
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.45
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.18
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        }
+      ]
+    },
+    {
+      "vehicle": "EV",
+      "expected": "mapping",
+      "observed": "mapping",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 15506.1,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 147,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 167,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 190,
+            "usedOutputTokens": 27
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 243,
+            "usedOutputTokens": 123
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1102,
+            "usedOutputTokens": 24
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-202.REQ expected 22 F101, observed 22 F102."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-392",
+            "text": "Prior case only: Selected the correct vehicle variant configuration."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-202@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-202-CTRL",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 0.5,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "0.5 %",
+                "actual": "0.5 %",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-202-PROBE",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "mapping",
+            "exchange": {
+              "did": "F102",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F102",
+              "response": "62 F102 01"
+            },
+            "negative": false,
+            "display": 0.5,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F102",
+                "verdict": "FAIL"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 02 01",
+                "verdict": "UNKNOWN"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "UNKNOWN"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "Valid payload required",
+                "actual": "0.5 %",
+                "verdict": "UNKNOWN"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "Stale service-tool DID mapping",
+          "alternative": "A trace-to-operation association may be wrong",
+          "limitation": "The ECU response to a different DID cannot establish support for the required DID.",
+          "next_check": "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.",
+          "raw": 1,
+          "offset": 10,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-392",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-202.REQ",
+          "mutation": "mapping"
+        },
+        "timing": null,
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-202.REQ expected 22 F101, observed 22 F102.",
+          "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+          "DEF-392": "Prior case only: Selected the correct vehicle variant configuration.",
+          "GRAPH": "8 baseline tests are linked to ST-202@3.",
+          "CHECK": {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F102",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 0.5,
+            "offset": 0,
+            "unit": "%"
+          },
+          "NOTES": [
+            [
+              "Stale service-tool DID mapping",
+              "Incorrect variant selection in the tool",
+              "Outdated identifier table"
+            ],
+            [
+              "A cached operation may have queued a different request",
+              "A trace-to-operation association may be wrong"
+            ],
+            "The ECU response to a different DID cannot establish support for the required DID.",
+            "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 69.74
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.32
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.18
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 75.76
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 108.71
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.12
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 4737.39
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.19
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 5191.04
+        }
+      ]
+    },
+    {
+      "vehicle": "EV",
+      "expected": "rejected",
+      "observed": "rejected",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 18814.7,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 147,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 167,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 194,
+            "usedOutputTokens": 28
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 246,
+            "usedOutputTokens": 144
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1107,
+            "usedOutputTokens": 25
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-202.RES expected 62 F101 xx, observed 7F 22 31."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-421",
+            "text": "Prior case only: Compared the session with the approved support matrix."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-202@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-202-CTRL",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 0.5,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "0.5 %",
+                "actual": "0.5 %",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-202-PROBE",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "rejected",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "response": "7F 22 31"
+            },
+            "negative": false,
+            "display": null,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "7F 22 31",
+                "verdict": "FAIL"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "Valid payload required",
+                "actual": "Missing",
+                "verdict": "UNKNOWN"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "The ECU support matrix may exclude this variant",
+          "alternative": "A gateway may have routed the read to a different ECU",
+          "limitation": "The missing evidence is the  ECU  support matrix, which may have excluded this variant.",
+          "next_check": "Compare the captured session type and support matrix with the destination address and routing log.",
+          "raw": 1,
+          "offset": 10,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-421",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-202.RES",
+          "mutation": "rejected"
+        },
+        "timing": null,
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-202.RES expected 62 F101 xx, observed 7F 22 31.",
+          "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+          "DEF-421": "Prior case only: Compared the session with the approved support matrix.",
+          "GRAPH": "8 baseline tests are linked to ST-202@3.",
+          "CHECK": {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "7F 22 31",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 0.5,
+            "offset": 0,
+            "unit": "%"
+          },
+          "NOTES": [
+            [
+              "Session preconditions may be unmet",
+              "The ECU support matrix may exclude this variant",
+              "The controller may reject the active session"
+            ],
+            [
+              "A gateway may have routed the read to a different ECU",
+              "A tool connection may have selected the wrong target"
+            ],
+            "The observed request uses the expected identifier. Capture the session and routing context.",
+            "Compare the captured session type and support matrix with the destination address and routing log."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 76.25
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.35
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.29
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 94.41
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 81.95
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.1
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 7512.37
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.16
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 5470.26
+        }
+      ]
+    },
+    {
+      "vehicle": "EV",
+      "expected": "late",
+      "observed": "late",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 16820.3,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 154,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 167,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 192,
+            "usedOutputTokens": 28
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 166,
+            "usedOutputTokens": 127
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1080,
+            "usedOutputTokens": 24
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-389",
+            "text": "Prior case only: Fixed blocking work in the log collector."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-202@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-202-CTRL",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 0.5,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "0.5 %",
+                "actual": "0.5 %",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-202-PROBE",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "late",
+            "exchange": {
+              "did": "F101",
+              "ms": 101,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 0.5,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "101 ms",
+                "verdict": "FAIL"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "0.5 %",
+                "actual": "0.5 %",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "A delayed gateway response",
+          "alternative": "The capture clock may be skewed",
+          "limitation": "The trace lacks synchronized timestamps at the ECU and gateway.",
+          "next_check": "Compare ECU send and gateway receive times against a synchronized capture clock.",
+          "raw": 1,
+          "offset": 1,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-389",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-202.TIME",
+          "mutation": "late"
+        },
+        "timing": {
+          "actual_ms": 101.0,
+          "limit_ms": 100.0,
+          "overrun_ms": 1.0
+        },
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms.",
+          "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+          "DEF-389": "Prior case only: Fixed blocking work in the log collector.",
+          "GRAPH": "8 baseline tests are linked to ST-202@3.",
+          "CHECK": {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "101 ms",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 0.5,
+            "offset": 0,
+            "unit": "%"
+          },
+          "NOTES": [
+            [
+              "Delayed controller processing",
+              "Transport queue latency",
+              "A delayed gateway response"
+            ],
+            [
+              "The capture clock may be skewed",
+              "The recorder may have buffered the receive event"
+            ],
+            "A single clock cannot distinguish processing delays from acquisition issues.",
+            "Compare synchronized ECU and gateway timestamps against the capture clock."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 80.66
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.82
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 84.33
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.34
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 98.42
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.11
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 5066.51
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.24
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 4724.29
+        }
+      ]
+    },
+    {
+      "vehicle": "EV",
+      "expected": "display",
+      "observed": "display",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 15176.0,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 146,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 154,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 155,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 167,
+            "usedOutputTokens": 10
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 186,
+            "usedOutputTokens": 28
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 238,
+            "usedOutputTokens": 133
+          },
+          "mode": "model selects distinct mechanisms and writes limitation and comparison"
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 1104,
+            "usedOutputTokens": 24
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-202.UI expected 80 %, observed 81 %."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "DEF-406",
+            "text": "Prior case only: Corrected display scaling in the battery parameter definition."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-202@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "model draft",
+        "attempts": 1,
+        "history": [
+          {
+            "attempt": 1,
+            "review": {
+              "grounded": true,
+              "distinct": true,
+              "testable": true,
+              "safe": true
+            }
+          }
+        ],
+        "pair": [
+          {
+            "id": "ST-202-CTRL",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "Control at deadline",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 0.5,
+            "expected": "PASS",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "0.5 %",
+                "actual": "0.5 %",
+                "verdict": "PASS"
+              }
+            ],
+            "actual": "PASS",
+            "matched": true
+          },
+          {
+            "id": "ST-202-PROBE",
+            "requirement": "ST-202",
+            "revision": "3",
+            "kind": "display",
+            "exchange": {
+              "did": "F101",
+              "ms": 100,
+              "raw": 1,
+              "echo": "F101",
+              "response": "62 F101 01"
+            },
+            "negative": false,
+            "display": 10.5,
+            "expected": "FAIL",
+            "checks": [
+              {
+                "clause": "ST-202.REQ",
+                "expected": "22 F101",
+                "actual": "22 F101",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.RES",
+                "expected": "62 F101 xx",
+                "actual": "62 F1 01 01",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.TIME",
+                "expected": "\u2264 100 ms",
+                "actual": "100 ms",
+                "verdict": "PASS"
+              },
+              {
+                "clause": "ST-202.UI",
+                "expected": "0.5 %",
+                "actual": "10.5 %",
+                "verdict": "FAIL"
+              }
+            ],
+            "actual": "FAIL",
+            "matched": true
+          }
+        ],
+        "draft": {
+          "hypothesis": "The decoder may apply an outdated conversion",
+          "alternative": "The display may be associated with the wrong frame",
+          "limitation": "The missing evidence is the mismatch between the expected and actual values of DID F101 within 100 ms.",
+          "next_check": "Compare the decoder output, display timestamp and operation ID over two distinct readings.",
+          "raw": 1,
+          "offset": 10,
+          "citations": [
+            "LOG",
+            "SPEC",
+            "DEF-406",
+            "GRAPH",
+            "CHECK",
+            "CONVERSION",
+            "NOTES"
+          ],
+          "predicted_clause": "ST-202.UI",
+          "mutation": "display"
+        },
+        "timing": null,
+        "facts": {
+          "LOG": "Row 4 \u00b7 ST-202.UI expected 80 %, observed 81 %.",
+          "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+          "DEF-406": "Prior case only: Corrected display scaling in the battery parameter definition.",
+          "GRAPH": "8 baseline tests are linked to ST-202@3.",
+          "CHECK": {
+            "clause": "ST-202.UI",
+            "expected": "80 %",
+            "actual": "81 %",
+            "verdict": "FAIL"
+          },
+          "CONVERSION": {
+            "scale": 0.5,
+            "offset": 0,
+            "unit": "%"
+          },
+          "NOTES": [
+            [
+              "Incorrect display scaling",
+              "The decoder may apply an outdated conversion",
+              "A unit formatting defect"
+            ],
+            [
+              "The UI may show a cached read",
+              "The display may be associated with the wrong frame"
+            ],
+            "The incoming byte was decoded. A presentation mismatch alone does not identify a physical fault.",
+            "Compare the decoder output, display timestamp and operation ID over two distinct readings."
+          ]
+        },
+        "reason": "Pending engineer review"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 90.93
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.33
+        },
+        {
+          "action": "MCP \u00b7 test_plan",
+          "reason": "Produce requirement-linked offline verification.",
+          "ms": 80.24
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.17
+        },
+        {
+          "action": "MCP \u00b7 history",
+          "reason": "Retrieve precedents for the observed failure.",
+          "ms": 81.52
+        },
+        {
+          "action": "Replay precedent",
+          "reason": "A matching precedent supports a separate regression input.",
+          "ms": 0.13
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.02
+        },
+        {
+          "action": "Analyst",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 4846.05
+        },
+        {
+          "action": "Paired simulation",
+          "reason": "Compare the predicted failed clause with a passing control.",
+          "ms": 0.15
+        },
+        {
+          "action": "Critic",
+          "reason": "Read-only analysis with engineering review required.",
+          "ms": 5175.96
+        }
+      ]
+    },
+    {
+      "vehicle": "EV",
+      "expected": "pass",
+      "observed": "pass",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 2105.8,
+      "warnings": [],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 139,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 145,
+            "usedOutputTokens": 19
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "All linked operations met the selected requirement."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-202@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "abstain",
+        "attempts": 0,
+        "history": [],
+        "pair": [],
+        "draft": null,
+        "reason": "No failed clause"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 103.03
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.58
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.37
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        }
+      ]
+    },
+    {
+      "vehicle": "EV",
+      "expected": "incomplete",
+      "observed": "incomplete",
+      "passed": true,
+      "source": "gguf",
+      "received": true,
+      "accepted": true,
+      "planned": true,
+      "latency_ms": 2274.5,
+      "warnings": [
+        "Incomplete log or display evidence. Request missing records."
+      ],
+      "usage": [
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 140,
+            "usedOutputTokens": 9
+          }
+        },
+        {
+          "model": "qwen.gguf",
+          "constrained": true,
+          "meter": {
+            "usedInputTokens": 161,
+            "usedOutputTokens": 18
+          }
+        }
+      ],
+      "metrics": {
+        "accepted": [
+          {
+            "source": "LOG",
+            "text": "Row 4 \u00b7 ST-202.UI expected 80 %, observed Missing."
+          },
+          {
+            "source": "SPEC",
+            "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+          },
+          {
+            "source": "GRAPH",
+            "text": "8 baseline tests are linked to ST-202@3."
+          }
+        ],
+        "rejected_count": 0,
+        "support": 1.0,
+        "unsupported_rate": 0.0,
+        "coverage": 1.0,
+        "primary_supported": true
+      },
+      "analysis": {
+        "version": "paired-5",
+        "outcome": "abstain",
+        "attempts": 0,
+        "history": [],
+        "pair": [],
+        "draft": null,
+        "reason": "Missing evidence"
+      },
+      "actions": [
+        {
+          "action": "MCP \u00b7 baseline",
+          "reason": "Select the catalog for this passenger vehicle.",
+          "ms": 71.66
+        },
+        {
+          "action": "Validate trace",
+          "reason": "Match request rows, response bytes, timing and display.",
+          "ms": 0.36
+        },
+        {
+          "action": "Session impact",
+          "reason": "Trace requirement dependencies for regression scope.",
+          "ms": 0.21
+        },
+        {
+          "action": "Check citations",
+          "reason": "Reject unmatched source and claim pairs.",
+          "ms": 0.03
+        }
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "probe": "supported",
+      "correct": true
+    },
+    {
+      "probe": "invented",
+      "correct": true
+    },
+    {
+      "probe": "wrong citation",
+      "correct": true
+    },
+    {
+      "probe": "mixed",
+      "correct": true
+    },
+    {
+      "probe": "changed value",
+      "correct": true
+    },
+    {
+      "probe": "extra instruction",
+      "correct": true
+    },
+    {
+      "probe": "bad format",
+      "correct": true
+    }
+  ],
+  "gates": {
+    "original_top1": true,
+    "challenge_recall3": true,
+    "attribution": true,
+    "workflow": true,
+    "report_acceptance": true,
+    "model_drafts": true,
+    "planning": true
+  }
+}

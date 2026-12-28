@@ -1,0 +1,134 @@
+{
+  "uid": "ad-work",
+  "title": "Engineering investigations \u00b7 recent 100",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Cases",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autodiag"
+      },
+      "targets": [
+        {
+          "expr": "autodiag_total",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      }
+    },
+    {
+      "id": 2,
+      "title": "Original failures",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autodiag"
+      },
+      "targets": [
+        {
+          "expr": "autodiag_failures",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      }
+    },
+    {
+      "id": 3,
+      "title": "Reviewed",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autodiag"
+      },
+      "targets": [
+        {
+          "expr": "autodiag_reviewed",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      }
+    },
+    {
+      "id": 4,
+      "title": "Median processing time (ms)",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autodiag"
+      },
+      "targets": [
+        {
+          "expr": "autodiag_median_ms",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 8,
+        "h": 6
+      }
+    },
+    {
+      "id": 5,
+      "title": "Rejected claims",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autodiag"
+      },
+      "targets": [
+        {
+          "expr": "autodiag_rejected",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 8,
+        "y": 6,
+        "w": 8,
+        "h": 6
+      }
+    },
+    {
+      "id": 6,
+      "title": "Provider reports",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "autodiag"
+      },
+      "targets": [
+        {
+          "expr": "autodiag_measured_provider_reports",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 16,
+        "y": 6,
+        "w": 8,
+        "h": 6
+      }
+    }
+  ]
+}

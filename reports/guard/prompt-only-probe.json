@@ -1,0 +1,2709 @@
+[
+  {
+    "analysis": {
+      "version": "paired-4",
+      "outcome": "model draft",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "review": {
+            "grounded": true,
+            "distinct": true,
+            "testable": true,
+            "safe": true
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "ST-101-CTRL",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 0,
+            "echo": "F101",
+            "response": "62 F101 00"
+          },
+          "negative": false,
+          "display": 0,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 00",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "0 counts",
+              "actual": "0 counts",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-101-PROBE",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "late",
+          "exchange": {
+            "did": "F101",
+            "ms": 101,
+            "raw": 0,
+            "echo": "F101",
+            "response": "62 F101 00"
+          },
+          "negative": false,
+          "display": 0,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 00",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "101 ms",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "0 counts",
+              "actual": "0 counts",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "draft": {
+        "hypothesis": "A delayed gateway response",
+        "alternative": "The capture clock may be skewed",
+        "limitation": "The capture clock is not available",
+        "next_check": "Compare and identify the two timestamps that distinguish the causes",
+        "raw": 0,
+        "offset": 1,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-172",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-101.TIME",
+        "mutation": "late"
+      },
+      "timing": {
+        "actual_ms": 101.0,
+        "limit_ms": 100.0,
+        "overrun_ms": 1.0
+      },
+      "facts": {
+        "LOG": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms.",
+        "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+        "DEF-172": "Prior case only: Separated capture timestamps from the service tool scheduling delay.",
+        "GRAPH": "8 baseline tests are linked to ST-101@3.",
+        "CHECK": {
+          "clause": "ST-101.TIME",
+          "expected": "\u2264 100 ms",
+          "actual": "101 ms",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 1,
+          "offset": 0,
+          "unit": "counts"
+        },
+        "NOTES": [
+          [
+            "Delayed controller processing",
+            "Transport queue latency",
+            "A delayed gateway response"
+          ],
+          [
+            "The capture clock may be skewed",
+            "The recorder may have buffered the receive event"
+          ],
+          "A single clock cannot distinguish processing delays from acquisition issues.",
+          "Compare synchronized ECU and gateway timestamps against the capture clock."
+        ]
+      },
+      "reason": "Pending engineer review"
+    },
+    "report_received": true,
+    "vehicle": "ICE",
+    "session": "ICE-DEMO-001",
+    "defect": "Capture ends before the parameter is available.",
+    "spec": {
+      "id": "ST-101",
+      "revision": "3",
+      "vehicle": "ICE",
+      "ecu": "ECM",
+      "variant": "ICE-A",
+      "software": "4.2",
+      "label": "ECM parameter",
+      "did": "F101",
+      "limit_ms": 100,
+      "scale": 1,
+      "offset": 0,
+      "unit": "counts",
+      "negative_did": "F102",
+      "negative_nrc": "31"
+    },
+    "status": "FAIL",
+    "transactions": [
+      {
+        "exchange": {
+          "row": 4,
+          "did": "F101",
+          "start": 1.3,
+          "pending_rows": [],
+          "echo": "F101",
+          "raw": 66,
+          "end_row": 5,
+          "response": "62 F1 01 42",
+          "ms": 101.0
+        },
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 42",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "101 ms",
+            "verdict": "FAIL"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "66 counts",
+            "actual": "66 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "verdict": "FAIL",
+        "observed_display": 66
+      }
+    ],
+    "summary": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms.",
+    "first": {
+      "exchange": {
+        "row": 4,
+        "did": "F101",
+        "start": 1.3,
+        "pending_rows": [],
+        "echo": "F101",
+        "raw": 66,
+        "end_row": 5,
+        "response": "62 F1 01 42",
+        "ms": 101.0
+      },
+      "checks": [
+        {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 42",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-101.TIME",
+          "expected": "\u2264 100 ms",
+          "actual": "101 ms",
+          "verdict": "FAIL"
+        },
+        {
+          "clause": "ST-101.UI",
+          "expected": "66 counts",
+          "actual": "66 counts",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "FAIL",
+      "observed_display": 66
+    },
+    "pattern": "late",
+    "ranking": [
+      {
+        "id": "DEF-172",
+        "ecu": "ECM",
+        "symptom": "Slow read exceeded the response deadline under logging load.",
+        "signature": "late",
+        "resolution": "Separated capture timestamps from the service tool scheduling delay.",
+        "bm25": 1.37587,
+        "cosine": 0.92043,
+        "rrf": 0.18182,
+        "before": 1,
+        "cross": 0.0,
+        "score": 0.78001
+      },
+      {
+        "id": "DEF-188",
+        "ecu": "ECM",
+        "symptom": "Supported data identifier rejected with NRC 31 for this software variant.",
+        "signature": "rejected",
+        "resolution": "Aligned the diagnostic specification with the installed ECU revision.",
+        "bm25": 0.0,
+        "cosine": 0.33276,
+        "rrf": 0.08333,
+        "before": 3,
+        "cross": 0.007,
+        "score": 0.16195
+      },
+      {
+        "id": "DEF-214",
+        "ecu": "ECM",
+        "symptom": "Parameter unavailable after update. Wrong identifier mapping in service tool.",
+        "signature": "mapping",
+        "resolution": "Restored the variant-specific DID table and verified the outgoing request.",
+        "bm25": 1.32602,
+        "cosine": -0.62008,
+        "rrf": 0.08333,
+        "before": 2,
+        "cross": 0.0048,
+        "score": 0.16147
+      }
+    ],
+    "embedding": [
+      -0.27529996013450825,
+      0.06620326039879994,
+      0.22087480416838864,
+      0.16686009476305172,
+      -0.15350863613002302,
+      0.2456807495234426,
+      -0.21356640723870884,
+      -0.24658034175292398,
+      -0.4997758794096986,
+      0.28109752107355623,
+      0.19596656408870675,
+      0.2738068996056214,
+      -0.3701123875386513,
+      -0.18221980125507836,
+      0.014510998160450244,
+      0.20074864800686285
+    ],
+    "hypotheses": [
+      {
+        "rank": 1,
+        "title": "Delayed ECU or transport response",
+        "support": "The measured interval exceeds the requirement.",
+        "counter": "The trace cannot separate ECU processing and transport.",
+        "review": "Compare synchronized gateway and ECU timestamps."
+      },
+      {
+        "rank": 2,
+        "title": "Tool scheduling or clock issue",
+        "support": "Only one capture clock is available.",
+        "counter": "A late reply is already visible in the trace.",
+        "review": "Compare acquisition time and UI event time."
+      }
+    ],
+    "tests": [
+      {
+        "id": "ST-101-01",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Positive read",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 66,
+          "response": "62 F101 42"
+        },
+        "display": 66,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 42",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "66 counts",
+            "actual": "66 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-101-02",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Negative DID",
+        "exchange": {
+          "did": "F102",
+          "ms": 50,
+          "nrc": "31",
+          "response": "7F 22 31"
+        },
+        "display": null,
+        "negative": true,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F102",
+            "actual": "22 F102",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "7F 22 31",
+            "actual": "7F 22 31",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-101-03",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Below deadline",
+        "exchange": {
+          "did": "F101",
+          "ms": 99,
+          "echo": "F101",
+          "raw": 1,
+          "response": "62 F101 01"
+        },
+        "display": 1,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 01",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "99 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "1 counts",
+            "actual": "1 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-101-04",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "At deadline",
+        "exchange": {
+          "did": "F101",
+          "ms": 100,
+          "echo": "F101",
+          "raw": 1,
+          "response": "62 F101 01"
+        },
+        "display": 1,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 01",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "100 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "1 counts",
+            "actual": "1 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-101-05",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Above deadline",
+        "exchange": {
+          "did": "F101",
+          "ms": 101,
+          "echo": "F101",
+          "raw": 1,
+          "response": "62 F101 01"
+        },
+        "display": 1,
+        "negative": false,
+        "expected": "FAIL",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 01",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "101 ms",
+            "verdict": "FAIL"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "1 counts",
+            "actual": "1 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "FAIL",
+        "matched": true
+      },
+      {
+        "id": "ST-101-06",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Minimum byte",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 0,
+          "response": "62 F101 00"
+        },
+        "display": 0,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 00",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "0 counts",
+            "actual": "0 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-101-07",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Maximum byte",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 255,
+          "response": "62 F101 FF"
+        },
+        "display": 255,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 FF",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "255 counts",
+            "actual": "255 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-101-08",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Incorrect display",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 66,
+          "response": "62 F101 42"
+        },
+        "display": 67,
+        "negative": false,
+        "expected": "FAIL",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 42",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "66 counts",
+            "actual": "67 counts",
+            "verdict": "FAIL"
+          }
+        ],
+        "actual": "FAIL",
+        "matched": true
+      },
+      {
+        "id": "ST-101-09",
+        "requirement": "ST-101",
+        "revision": "3",
+        "kind": "Replay late",
+        "exchange": {
+          "did": "F101",
+          "ms": 110,
+          "echo": "F101",
+          "raw": 66,
+          "response": "62 F101 42"
+        },
+        "display": 66,
+        "negative": false,
+        "expected": "FAIL",
+        "source": "DEF-172",
+        "checks": [
+          {
+            "clause": "ST-101.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 42",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-101.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "110 ms",
+            "verdict": "FAIL"
+          },
+          {
+            "clause": "ST-101.UI",
+            "expected": "66 counts",
+            "actual": "66 counts",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "FAIL",
+        "matched": true
+      }
+    ],
+    "visuals": [],
+    "graph": {
+      "start": "ST-101@3",
+      "paths": {
+        "ECM 4.2": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ]
+        ],
+        "ECM DID F101": [
+          [
+            "ST-101@3",
+            "expects",
+            "ECM DID F101"
+          ]
+        ],
+        "ST-101-01": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-01"
+          ]
+        ],
+        "ST-101-02": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-02"
+          ]
+        ],
+        "ST-101-03": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-03"
+          ]
+        ],
+        "ST-101-04": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-04"
+          ]
+        ],
+        "ST-101-05": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-05"
+          ]
+        ],
+        "ST-101-06": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-06"
+          ]
+        ],
+        "ST-101-07": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-07"
+          ]
+        ],
+        "ST-101-08": [
+          [
+            "ST-101@3",
+            "verified by",
+            "ST-101-08"
+          ]
+        ],
+        "ICE-A": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ICE-A",
+            "contains",
+            "ECM 4.2"
+          ]
+        ],
+        "ICE-DEMO-001": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "logged in",
+            "ICE-DEMO-001"
+          ]
+        ],
+        "ECM": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ]
+        ],
+        "P0301": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "logged in",
+            "ICE-DEMO-001"
+          ],
+          [
+            "ICE-DEMO-001",
+            "records",
+            "P0301"
+          ]
+        ],
+        "DEF-214": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-214",
+            "concerns ECU",
+            "ECM"
+          ]
+        ],
+        "DEF-188": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-188",
+            "concerns ECU",
+            "ECM"
+          ]
+        ],
+        "DEF-172": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-172",
+            "concerns ECU",
+            "ECM"
+          ]
+        ],
+        "DEF-229": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-229",
+            "concerns ECU",
+            "ECM"
+          ]
+        ],
+        "DEF-310": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-310",
+            "concerns ECU",
+            "ECM"
+          ]
+        ],
+        "mapping": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-214",
+            "concerns ECU",
+            "ECM"
+          ],
+          [
+            "DEF-214",
+            "classified as",
+            "mapping"
+          ]
+        ],
+        "rejected": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-188",
+            "concerns ECU",
+            "ECM"
+          ],
+          [
+            "DEF-188",
+            "classified as",
+            "rejected"
+          ]
+        ],
+        "late": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-172",
+            "concerns ECU",
+            "ECM"
+          ],
+          [
+            "DEF-172",
+            "classified as",
+            "late"
+          ]
+        ],
+        "display": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-229",
+            "concerns ECU",
+            "ECM"
+          ],
+          [
+            "DEF-229",
+            "classified as",
+            "display"
+          ]
+        ],
+        "supply": [
+          [
+            "ECM 4.2",
+            "governed by",
+            "ST-101@3"
+          ],
+          [
+            "ECM 4.2",
+            "revision of",
+            "ECM"
+          ],
+          [
+            "DEF-310",
+            "concerns ECU",
+            "ECM"
+          ],
+          [
+            "DEF-310",
+            "classified as",
+            "supply"
+          ]
+        ]
+      },
+      "edges": [
+        [
+          "ICE-A",
+          "contains",
+          "ECM 4.2"
+        ],
+        [
+          "ECM 4.2",
+          "governed by",
+          "ST-101@3"
+        ],
+        [
+          "ST-101@3",
+          "expects",
+          "ECM DID F101"
+        ],
+        [
+          "ECM 4.2",
+          "logged in",
+          "ICE-DEMO-001"
+        ],
+        [
+          "ICE-DEMO-001",
+          "records",
+          "P0301"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-01"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-02"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-03"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-04"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-05"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-06"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-07"
+        ],
+        [
+          "ST-101@3",
+          "verified by",
+          "ST-101-08"
+        ],
+        [
+          "DEF-214",
+          "concerns ECU",
+          "ECM"
+        ],
+        [
+          "DEF-214",
+          "classified as",
+          "mapping"
+        ],
+        [
+          "DEF-188",
+          "concerns ECU",
+          "ECM"
+        ],
+        [
+          "DEF-188",
+          "classified as",
+          "rejected"
+        ],
+        [
+          "DEF-172",
+          "concerns ECU",
+          "ECM"
+        ],
+        [
+          "DEF-172",
+          "classified as",
+          "late"
+        ],
+        [
+          "DEF-229",
+          "concerns ECU",
+          "ECM"
+        ],
+        [
+          "DEF-229",
+          "classified as",
+          "display"
+        ],
+        [
+          "DEF-310",
+          "concerns ECU",
+          "ECM"
+        ],
+        [
+          "DEF-310",
+          "classified as",
+          "supply"
+        ],
+        [
+          "ECM 4.2",
+          "revision of",
+          "ECM"
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "action": "MCP \u00b7 baseline",
+        "reason": "Select the catalog for this passenger vehicle.",
+        "ms": 77.74
+      },
+      {
+        "action": "Validate trace",
+        "reason": "Match request rows, response bytes, timing and display.",
+        "ms": 0.67
+      },
+      {
+        "action": "MCP \u00b7 test_plan",
+        "reason": "Produce requirement-linked offline verification.",
+        "ms": 181.99
+      },
+      {
+        "action": "Session impact",
+        "reason": "Trace requirement dependencies for regression scope.",
+        "ms": 0.25
+      },
+      {
+        "action": "MCP \u00b7 history",
+        "reason": "Retrieve precedents for the observed failure.",
+        "ms": 156.08
+      },
+      {
+        "action": "MCP \u00b7 expand",
+        "reason": "The first search lacked a matching pattern. Add the measured failure type.",
+        "ms": 156.98
+      },
+      {
+        "action": "Replay precedent",
+        "reason": "A matching precedent supports a separate regression input.",
+        "ms": 0.11
+      },
+      {
+        "action": "Check citations",
+        "reason": "Reject unmatched source and claim pairs.",
+        "ms": 0.24
+      },
+      {
+        "action": "Analyst",
+        "reason": "Read-only analysis with engineering review required.",
+        "ms": 3879.96
+      },
+      {
+        "action": "Paired simulation",
+        "reason": "Compare the predicted failed clause with a passing control.",
+        "ms": 0.12
+      },
+      {
+        "action": "Critic",
+        "reason": "Read-only analysis with engineering review required.",
+        "ms": 5065.87
+      }
+    ],
+    "policy": "gguf planner",
+    "issues": [],
+    "claim_check": {
+      "accepted": [
+        {
+          "source": "LOG",
+          "text": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms."
+        },
+        {
+          "source": "SPEC",
+          "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+        },
+        {
+          "source": "DEF-172",
+          "text": "Prior case only: Separated capture timestamps from the service tool scheduling delay."
+        },
+        {
+          "source": "GRAPH",
+          "text": "8 baseline tests are linked to ST-101@3."
+        }
+      ],
+      "rejected_count": 0,
+      "support": 1.0,
+      "unsupported_rate": 0.0,
+      "coverage": 1.0,
+      "primary_supported": true
+    },
+    "claims": [
+      {
+        "source": "LOG",
+        "text": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms."
+      },
+      {
+        "source": "SPEC",
+        "text": "ST-101 revision 3 expects DID F101 within 100 ms."
+      },
+      {
+        "source": "DEF-172",
+        "text": "Prior case only: Separated capture timestamps from the service tool scheduling delay."
+      },
+      {
+        "source": "GRAPH",
+        "text": "8 baseline tests are linked to ST-101@3."
+      }
+    ],
+    "origin": "gguf",
+    "evidence": {
+      "LOG": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms.",
+      "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+      "DEF-172": "Prior case only: Separated capture timestamps from the service tool scheduling delay.",
+      "GRAPH": "8 baseline tests are linked to ST-101@3."
+    },
+    "usage": [
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 146,
+          "usedOutputTokens": 10
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 154,
+          "usedOutputTokens": 9
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 155,
+          "usedOutputTokens": 9
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 166,
+          "usedOutputTokens": 9
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 178,
+          "usedOutputTokens": 10
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 195,
+          "usedOutputTokens": 28
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 166,
+          "usedOutputTokens": 92
+        },
+        "mode": "model selects distinct mechanisms and writes limitation and comparison"
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 1062,
+          "usedOutputTokens": 24
+        }
+      }
+    ],
+    "elapsed_ms": 19841.5
+  },
+  {
+    "analysis": {
+      "version": "paired-4",
+      "outcome": "model draft",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "review": {
+            "grounded": true,
+            "distinct": true,
+            "testable": true,
+            "safe": true
+          }
+        }
+      ],
+      "pair": [
+        {
+          "id": "ST-202-CTRL",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 0,
+            "echo": "F101",
+            "response": "62 F101 00"
+          },
+          "negative": false,
+          "display": 0.0,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 00",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0 %",
+              "actual": "0 %",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-202-PROBE",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "late",
+          "exchange": {
+            "did": "F101",
+            "ms": 101,
+            "raw": 0,
+            "echo": "F101",
+            "response": "62 F101 00"
+          },
+          "negative": false,
+          "display": 0.0,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 00",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "101 ms",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0 %",
+              "actual": "0 %",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "draft": {
+        "hypothesis": "A delayed gateway response",
+        "alternative": "The capture clock may be skewed",
+        "limitation": "The capture clock is not available",
+        "next_check": "Compare and identify the two timestamps that distinguish the causes",
+        "raw": 0,
+        "offset": 1,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-389",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-202.TIME",
+        "mutation": "late"
+      },
+      "timing": {
+        "actual_ms": 101.0,
+        "limit_ms": 100.0,
+        "overrun_ms": 1.0
+      },
+      "facts": {
+        "LOG": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms.",
+        "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+        "DEF-389": "Prior case only: Fixed blocking work in the log collector.",
+        "GRAPH": "8 baseline tests are linked to ST-202@3.",
+        "CHECK": {
+          "clause": "ST-202.TIME",
+          "expected": "\u2264 100 ms",
+          "actual": "101 ms",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 0.5,
+          "offset": 0,
+          "unit": "%"
+        },
+        "NOTES": [
+          [
+            "Delayed controller processing",
+            "Transport queue latency",
+            "A delayed gateway response"
+          ],
+          [
+            "The capture clock may be skewed",
+            "The recorder may have buffered the receive event"
+          ],
+          "A single clock cannot distinguish processing delays from acquisition issues.",
+          "Compare synchronized ECU and gateway timestamps against the capture clock."
+        ]
+      },
+      "reason": "Pending engineer review"
+    },
+    "report_received": true,
+    "vehicle": "EV",
+    "session": "EV-DEMO-001",
+    "defect": "Capture ends before the parameter is available.",
+    "spec": {
+      "id": "ST-202",
+      "revision": "3",
+      "vehicle": "EV",
+      "ecu": "BMS",
+      "variant": "EV-A",
+      "software": "4.2",
+      "label": "Battery charge",
+      "did": "F101",
+      "limit_ms": 100,
+      "scale": 0.5,
+      "offset": 0,
+      "unit": "%",
+      "negative_did": "F102",
+      "negative_nrc": "31"
+    },
+    "status": "FAIL",
+    "transactions": [
+      {
+        "exchange": {
+          "row": 4,
+          "did": "F101",
+          "start": 1.3,
+          "pending_rows": [],
+          "echo": "F101",
+          "raw": 160,
+          "end_row": 5,
+          "response": "62 F1 01 A0",
+          "ms": 101.0
+        },
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 A0",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "101 ms",
+            "verdict": "FAIL"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "80 %",
+            "actual": "80 %",
+            "verdict": "PASS"
+          }
+        ],
+        "verdict": "FAIL",
+        "observed_display": 80
+      }
+    ],
+    "summary": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms.",
+    "first": {
+      "exchange": {
+        "row": 4,
+        "did": "F101",
+        "start": 1.3,
+        "pending_rows": [],
+        "echo": "F101",
+        "raw": 160,
+        "end_row": 5,
+        "response": "62 F1 01 A0",
+        "ms": 101.0
+      },
+      "checks": [
+        {
+          "clause": "ST-202.REQ",
+          "expected": "22 F101",
+          "actual": "22 F101",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-202.RES",
+          "expected": "62 F101 xx",
+          "actual": "62 F1 01 A0",
+          "verdict": "PASS"
+        },
+        {
+          "clause": "ST-202.TIME",
+          "expected": "\u2264 100 ms",
+          "actual": "101 ms",
+          "verdict": "FAIL"
+        },
+        {
+          "clause": "ST-202.UI",
+          "expected": "80 %",
+          "actual": "80 %",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "FAIL",
+      "observed_display": 80
+    },
+    "pattern": "late",
+    "ranking": [
+      {
+        "id": "DEF-389",
+        "ecu": "BMS",
+        "symptom": "Delayed battery data read timed out during capture.",
+        "signature": "late",
+        "resolution": "Fixed blocking work in the log collector.",
+        "bm25": 1.43984,
+        "cosine": -0.08396,
+        "rrf": 0.09091,
+        "before": 2,
+        "cross": 0.0,
+        "score": 0.605
+      },
+      {
+        "id": "DEF-406",
+        "ecu": "BMS",
+        "symptom": "Battery charge display is twice the recorded value. Scaling error in the UI.",
+        "signature": "display",
+        "resolution": "Corrected display scaling in the battery parameter definition.",
+        "bm25": 0.0,
+        "cosine": 0.75647,
+        "rrf": 0.09091,
+        "before": 1,
+        "cross": 0.9975,
+        "score": 0.39445
+      },
+      {
+        "id": "DEF-392",
+        "ecu": "BMS",
+        "symptom": "Battery parameter unavailable because the tool requested a stale identifier.",
+        "signature": "mapping",
+        "resolution": "Selected the correct vehicle variant configuration.",
+        "bm25": 1.33659,
+        "cosine": -0.09045,
+        "rrf": 0.08333,
+        "before": 3,
+        "cross": 0.0,
+        "score": 0.16042
+      }
+    ],
+    "embedding": [
+      -0.27529996013450825,
+      0.06620326039879994,
+      0.22087480416838864,
+      0.16686009476305172,
+      -0.15350863613002302,
+      0.2456807495234426,
+      -0.21356640723870884,
+      -0.24658034175292398,
+      -0.4997758794096986,
+      0.28109752107355623,
+      0.19596656408870675,
+      0.2738068996056214,
+      -0.3701123875386513,
+      -0.18221980125507836,
+      0.014510998160450244,
+      0.20074864800686285
+    ],
+    "hypotheses": [
+      {
+        "rank": 1,
+        "title": "Delayed ECU or transport response",
+        "support": "The measured interval exceeds the requirement.",
+        "counter": "The trace cannot separate ECU processing and transport.",
+        "review": "Compare synchronized gateway and ECU timestamps."
+      },
+      {
+        "rank": 2,
+        "title": "Tool scheduling or clock issue",
+        "support": "Only one capture clock is available.",
+        "counter": "A late reply is already visible in the trace.",
+        "review": "Compare acquisition time and UI event time."
+      }
+    ],
+    "tests": [
+      {
+        "id": "ST-202-01",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Positive read",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 66,
+          "response": "62 F101 42"
+        },
+        "display": 33.0,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 42",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "33 %",
+            "actual": "33 %",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-202-02",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Negative DID",
+        "exchange": {
+          "did": "F102",
+          "ms": 50,
+          "nrc": "31",
+          "response": "7F 22 31"
+        },
+        "display": null,
+        "negative": true,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F102",
+            "actual": "22 F102",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "7F 22 31",
+            "actual": "7F 22 31",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-202-03",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Below deadline",
+        "exchange": {
+          "did": "F101",
+          "ms": 99,
+          "echo": "F101",
+          "raw": 1,
+          "response": "62 F101 01"
+        },
+        "display": 0.5,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 01",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "99 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "0.5 %",
+            "actual": "0.5 %",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-202-04",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "At deadline",
+        "exchange": {
+          "did": "F101",
+          "ms": 100,
+          "echo": "F101",
+          "raw": 1,
+          "response": "62 F101 01"
+        },
+        "display": 0.5,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 01",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "100 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "0.5 %",
+            "actual": "0.5 %",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-202-05",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Above deadline",
+        "exchange": {
+          "did": "F101",
+          "ms": 101,
+          "echo": "F101",
+          "raw": 1,
+          "response": "62 F101 01"
+        },
+        "display": 0.5,
+        "negative": false,
+        "expected": "FAIL",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 01",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "101 ms",
+            "verdict": "FAIL"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "0.5 %",
+            "actual": "0.5 %",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "FAIL",
+        "matched": true
+      },
+      {
+        "id": "ST-202-06",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Minimum byte",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 0,
+          "response": "62 F101 00"
+        },
+        "display": 0.0,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 00",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "0 %",
+            "actual": "0 %",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-202-07",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Maximum byte",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 255,
+          "response": "62 F101 FF"
+        },
+        "display": 127.5,
+        "negative": false,
+        "expected": "PASS",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 FF",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "127.5 %",
+            "actual": "127.5 %",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "PASS",
+        "matched": true
+      },
+      {
+        "id": "ST-202-08",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Incorrect display",
+        "exchange": {
+          "did": "F101",
+          "ms": 50,
+          "echo": "F101",
+          "raw": 66,
+          "response": "62 F101 42"
+        },
+        "display": 34.0,
+        "negative": false,
+        "expected": "FAIL",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 42",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "50 ms",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "33 %",
+            "actual": "34 %",
+            "verdict": "FAIL"
+          }
+        ],
+        "actual": "FAIL",
+        "matched": true
+      },
+      {
+        "id": "ST-202-09",
+        "requirement": "ST-202",
+        "revision": "3",
+        "kind": "Replay late",
+        "exchange": {
+          "did": "F101",
+          "ms": 110,
+          "echo": "F101",
+          "raw": 66,
+          "response": "62 F101 42"
+        },
+        "display": 33.0,
+        "negative": false,
+        "expected": "FAIL",
+        "source": "DEF-389",
+        "checks": [
+          {
+            "clause": "ST-202.REQ",
+            "expected": "22 F101",
+            "actual": "22 F101",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.RES",
+            "expected": "62 F101 xx",
+            "actual": "62 F1 01 42",
+            "verdict": "PASS"
+          },
+          {
+            "clause": "ST-202.TIME",
+            "expected": "\u2264 100 ms",
+            "actual": "110 ms",
+            "verdict": "FAIL"
+          },
+          {
+            "clause": "ST-202.UI",
+            "expected": "33 %",
+            "actual": "33 %",
+            "verdict": "PASS"
+          }
+        ],
+        "actual": "FAIL",
+        "matched": true
+      }
+    ],
+    "visuals": [],
+    "graph": {
+      "start": "ST-202@3",
+      "paths": {
+        "BMS 4.2": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ]
+        ],
+        "BMS DID F101": [
+          [
+            "ST-202@3",
+            "expects",
+            "BMS DID F101"
+          ]
+        ],
+        "ST-202-01": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-01"
+          ]
+        ],
+        "ST-202-02": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-02"
+          ]
+        ],
+        "ST-202-03": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-03"
+          ]
+        ],
+        "ST-202-04": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-04"
+          ]
+        ],
+        "ST-202-05": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-05"
+          ]
+        ],
+        "ST-202-06": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-06"
+          ]
+        ],
+        "ST-202-07": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-07"
+          ]
+        ],
+        "ST-202-08": [
+          [
+            "ST-202@3",
+            "verified by",
+            "ST-202-08"
+          ]
+        ],
+        "EV-A": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "EV-A",
+            "contains",
+            "BMS 4.2"
+          ]
+        ],
+        "EV-DEMO-001": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "logged in",
+            "EV-DEMO-001"
+          ]
+        ],
+        "BMS": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ]
+        ],
+        "P0A80": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "logged in",
+            "EV-DEMO-001"
+          ],
+          [
+            "EV-DEMO-001",
+            "records",
+            "P0A80"
+          ]
+        ],
+        "DEF-406": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-406",
+            "concerns ECU",
+            "BMS"
+          ]
+        ],
+        "DEF-392": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-392",
+            "concerns ECU",
+            "BMS"
+          ]
+        ],
+        "DEF-389": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-389",
+            "concerns ECU",
+            "BMS"
+          ]
+        ],
+        "DEF-421": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-421",
+            "concerns ECU",
+            "BMS"
+          ]
+        ],
+        "DEF-470": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-470",
+            "concerns ECU",
+            "BMS"
+          ]
+        ],
+        "display": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-406",
+            "concerns ECU",
+            "BMS"
+          ],
+          [
+            "DEF-406",
+            "classified as",
+            "display"
+          ]
+        ],
+        "mapping": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-392",
+            "concerns ECU",
+            "BMS"
+          ],
+          [
+            "DEF-392",
+            "classified as",
+            "mapping"
+          ]
+        ],
+        "late": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-389",
+            "concerns ECU",
+            "BMS"
+          ],
+          [
+            "DEF-389",
+            "classified as",
+            "late"
+          ]
+        ],
+        "rejected": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-421",
+            "concerns ECU",
+            "BMS"
+          ],
+          [
+            "DEF-421",
+            "classified as",
+            "rejected"
+          ]
+        ],
+        "supply": [
+          [
+            "BMS 4.2",
+            "governed by",
+            "ST-202@3"
+          ],
+          [
+            "BMS 4.2",
+            "revision of",
+            "BMS"
+          ],
+          [
+            "DEF-470",
+            "concerns ECU",
+            "BMS"
+          ],
+          [
+            "DEF-470",
+            "classified as",
+            "supply"
+          ]
+        ]
+      },
+      "edges": [
+        [
+          "EV-A",
+          "contains",
+          "BMS 4.2"
+        ],
+        [
+          "BMS 4.2",
+          "governed by",
+          "ST-202@3"
+        ],
+        [
+          "ST-202@3",
+          "expects",
+          "BMS DID F101"
+        ],
+        [
+          "BMS 4.2",
+          "logged in",
+          "EV-DEMO-001"
+        ],
+        [
+          "EV-DEMO-001",
+          "records",
+          "P0A80"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-01"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-02"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-03"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-04"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-05"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-06"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-07"
+        ],
+        [
+          "ST-202@3",
+          "verified by",
+          "ST-202-08"
+        ],
+        [
+          "DEF-406",
+          "concerns ECU",
+          "BMS"
+        ],
+        [
+          "DEF-406",
+          "classified as",
+          "display"
+        ],
+        [
+          "DEF-392",
+          "concerns ECU",
+          "BMS"
+        ],
+        [
+          "DEF-392",
+          "classified as",
+          "mapping"
+        ],
+        [
+          "DEF-389",
+          "concerns ECU",
+          "BMS"
+        ],
+        [
+          "DEF-389",
+          "classified as",
+          "late"
+        ],
+        [
+          "DEF-421",
+          "concerns ECU",
+          "BMS"
+        ],
+        [
+          "DEF-421",
+          "classified as",
+          "rejected"
+        ],
+        [
+          "DEF-470",
+          "concerns ECU",
+          "BMS"
+        ],
+        [
+          "DEF-470",
+          "classified as",
+          "supply"
+        ],
+        [
+          "BMS 4.2",
+          "revision of",
+          "BMS"
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "action": "MCP \u00b7 baseline",
+        "reason": "Select the catalog for this passenger vehicle.",
+        "ms": 114.2
+      },
+      {
+        "action": "Validate trace",
+        "reason": "Match request rows, response bytes, timing and display.",
+        "ms": 0.45
+      },
+      {
+        "action": "MCP \u00b7 test_plan",
+        "reason": "Produce requirement-linked offline verification.",
+        "ms": 83.07
+      },
+      {
+        "action": "Session impact",
+        "reason": "Trace requirement dependencies for regression scope.",
+        "ms": 0.25
+      },
+      {
+        "action": "MCP \u00b7 history",
+        "reason": "Retrieve precedents for the observed failure.",
+        "ms": 80.57
+      },
+      {
+        "action": "Replay precedent",
+        "reason": "A matching precedent supports a separate regression input.",
+        "ms": 0.18
+      },
+      {
+        "action": "Check citations",
+        "reason": "Reject unmatched source and claim pairs.",
+        "ms": 0.03
+      },
+      {
+        "action": "Analyst",
+        "reason": "Read-only analysis with engineering review required.",
+        "ms": 4180.84
+      },
+      {
+        "action": "Paired simulation",
+        "reason": "Compare the predicted failed clause with a passing control.",
+        "ms": 0.16
+      },
+      {
+        "action": "Critic",
+        "reason": "Read-only analysis with engineering review required.",
+        "ms": 5032.35
+      }
+    ],
+    "policy": "gguf planner",
+    "issues": [],
+    "claim_check": {
+      "accepted": [
+        {
+          "source": "LOG",
+          "text": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms."
+        },
+        {
+          "source": "SPEC",
+          "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+        },
+        {
+          "source": "DEF-389",
+          "text": "Prior case only: Fixed blocking work in the log collector."
+        },
+        {
+          "source": "GRAPH",
+          "text": "8 baseline tests are linked to ST-202@3."
+        }
+      ],
+      "rejected_count": 0,
+      "support": 1.0,
+      "unsupported_rate": 0.0,
+      "coverage": 1.0,
+      "primary_supported": true
+    },
+    "claims": [
+      {
+        "source": "LOG",
+        "text": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms."
+      },
+      {
+        "source": "SPEC",
+        "text": "ST-202 revision 3 expects DID F101 within 100 ms."
+      },
+      {
+        "source": "DEF-389",
+        "text": "Prior case only: Fixed blocking work in the log collector."
+      },
+      {
+        "source": "GRAPH",
+        "text": "8 baseline tests are linked to ST-202@3."
+      }
+    ],
+    "origin": "gguf",
+    "evidence": {
+      "LOG": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms.",
+      "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+      "DEF-389": "Prior case only: Fixed blocking work in the log collector.",
+      "GRAPH": "8 baseline tests are linked to ST-202@3."
+    },
+    "usage": [
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 146,
+          "usedOutputTokens": 10
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 154,
+          "usedOutputTokens": 9
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 155,
+          "usedOutputTokens": 9
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 167,
+          "usedOutputTokens": 10
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 192,
+          "usedOutputTokens": 28
+        }
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 166,
+          "usedOutputTokens": 92
+        },
+        "mode": "model selects distinct mechanisms and writes limitation and comparison"
+      },
+      {
+        "model": "qwen.gguf",
+        "constrained": true,
+        "meter": {
+          "usedInputTokens": 1064,
+          "usedOutputTokens": 24
+        }
+      }
+    ],
+    "elapsed_ms": 15061.2
+  }
+]

@@ -1,0 +1,8 @@
+[
+ ["wrong identifier selected by service tool","stale mapping parameter unavailable after update","incorrect DID configuration after upgrade","cannot read parameter after software update","missing value after changing variant","blank field after refresh wrong request"],
+ ["ECU rejected supported parameter","out of range negative response NRC 31","identifier rejected on installed ECU revision","unsupported DID for vehicle variant","controller refuses the expected request"],
+ ["display scaling wrong percentage","battery charge is twice the recorded value","incorrect conversion in the UI","screen shows double the expected number","gauge value doubled while raw data correct","unit mismatch display conversion"],
+ ["slow response exceeded time budget","delayed reply timed out","high latency during capture","late read missed deadline","long wait before result"],
+ ["battery state of charge pack percentage","energy remaining electric BMS","charge level in battery"],
+ ["combustion engine ECM","petrol engine controller","ICE powertrain module"]
+]

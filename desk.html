@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoDiag • Service tool validation</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f6;color:#112b3c;font:15px/1.55 system-ui;margin:0}
+header{display:flex;align-items:center;gap:18px;padding:17px 4%;background:#112b3c;color:white}header a{color:#93ebdb;margin-left:auto}header b{font-size:21px}
+main{max-width:1540px;margin:auto;padding:22px 3%;display:grid;grid-template-columns:295px minmax(0,1fr);gap:22px}
+aside,article{padding:18px;background:white;border-radius:12px;border:1px solid #d6e1e7}aside{align-self:start}
+h1,h2,p{margin:0 0 10px}h1{font-size:21px}h2{font-size:18px}label,small{font-size:13px;color:#456074;display:block}
+input,textarea,select,button{background:white;border:1px solid #cad7dd;padding:8px;border-radius:7px;width:100%;font:inherit;color:inherit;margin:4px 0 10px}
+button{cursor:pointer;font-weight:600}button.active,#run{background:#006d64;border-color:#006d64;color:white}nav,footer{display:flex;gap:6px;flex-wrap:wrap}nav button,footer button{width:auto;flex-grow:1;font-size:14px}
+svg{width:100%;height:auto;display:block}summary{cursor:pointer;color:#006d64;margin:6px 0}#err{color:#9d301e}#image{overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:940px){main{display:block}svg{min-width:820px}aside{margin-bottom:14px}}
+@media print{header,aside,footer,nav{display:none}main{display:block}svg{min-width:0}}
+</style>
+<header><b>AutoDiag AI</b> Service tool validation<a href="/diagnostics">Vehicle diagnostics →</a></header>
+<main><aside><h1>Investigate a defect</h1><label>Case<select id="case"><option value="ICE">ECM · Read failure</option><option value="EV">BMS · Display mismatch</option><option value="custom">Upload linked evidence</option></select></label>
+<div id="uploads" hidden>
+<label>Defect description (.txt)<input type="file" id="txt" accept=".txt"></label>
+<label>Diagnostic session (.json)<input type="file" id="session" accept=".json"></label>
+<label>Tool activity (.json)<input type="file" id="tool" accept=".json"></label>
+<label>Requirement (.json)<input type="file" id="requirement" accept=".json"></label></div>
+<label>Complaint<textarea rows="4" id="complaint" maxlength="2000"></textarea></label>
+<label>Analysis mode<select id="provider"><option value="offline">Local semantic retrieval</option><option value="openai">OpenAI + local checks</option><option value="gemini">Gemini + local checks</option></select></label>
+<small>Cloud mode sends mismatch details, a prior resolution and numeric test parameters. Use synthetic data only.</small>
+<button id="run">Investigate</button><p role="alert" id="err"></p>
+<details><summary>Measure review time</summary><small>Start before reading the case. Stop after documenting your assessment.</small><button id="clock">Start timer</button><p id="duration"></p></details>
+<small>Offline training • No ECU connection</small></aside>
+<section><nav id="tabs"></nav><div id="image"></div><article><h2 id="heading">Evidence review</h2><p id="context"></p><small id="meta"></small><details><summary>All transactions and test vectors</summary><pre id="raw"></pre></details>
+<label>Engineer assessment<textarea id="review" placeholder="Record the disposition, supporting references and open questions."></textarea></label>
+<footer><button id="export">Export investigation</button><button id="suite">Export replay suite</button><button onclick="window.print()">Print active view</button></footer></article></section></main>
+<script>
+const $=id=>document.getElementById(id)
+const samples=__FIXTURES__
+const preview=__PREVIEW__
+let result,active=0,elapsed=null,started=null,version=0
+if(!preview){
+ if(location.hash)sessionStorage.setItem('access',location.hash.slice(1))
+ window.history.replaceState(null,'','/service')
+}else{
+ document.querySelector('header a').remove()
+ $('case').options[2].remove();$('provider').disabled=true;$('complaint').readOnly=true
+ $('run').textContent='Show recorded result'
+}
+function select(i){
+ active=i
+ $('image').innerHTML=result.views[i]
+ Array.from($('tabs').children).forEach((b,j)=>b.className=i===j?'active':'')
+}
+;['1  Defect','2  Validation','3  Similar cases','4  Tests','5  Hypotheses'].forEach((name,i)=>{
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(result)select(i)};$('tabs').appendChild(b)
+})
+function show(r){
+ result=r;select(0)
+ let {views,...data}=r
+ $('raw').textContent=JSON.stringify(data,null,2)
+ $('heading').textContent=r.status+' · '+r.session_id+' · '+r.mode
+ $('context').textContent=r.context+' '+r.notes.join(' ')
+ $('meta').textContent='Engine time '+r.elapsed_ms+' ms · '+r.transactions.length+' linked reads · '+r.tests.length+' generated tests. Historical resolutions are leads only.'
+}
+async function investigate(){
+ const ticket=++version;clearCase();$('run').disabled=true
+ try{
+ let v=$('case').value
+ if(preview){show(preview[v]);return}
+ let data={...samples[v],defect:$('complaint').value,provider:$('provider').value}
+ if(v==='custom')for(let name of ['session','tool','requirement']){
+ let file=$(name).files[0];if(!file||file.size>2000000)throw Error('Select three JSON files under 2 MB each.')
+ data[name]=JSON.parse(await file.text())
+ }
+ let res=await fetch('/triage',{method:'POST',headers:{Authorization:'Bearer '+sessionStorage.getItem('access'),'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(res.status===413)throw Error('Combined request exceeds 3 MB.')
+ let r=await res.json()
+ if(!res.ok)throw Error(r.error)
+ if(ticket===version)show(r)
+ }catch(e){if(ticket!==version)return;clearCase();$('err').textContent=e.message}finally{$('run').disabled=false}
+}
+function clearCase(){result=null;for(let id of ['heading','raw','image','context','meta','err'])$(id).textContent='';$('review').value=''}
+$('case').onchange=()=>{
+ version++;clearCase();let v=$('case').value;$('uploads').hidden=v!=='custom'
+ $('complaint').value=v==='custom'?'':samples[v].defect
+ started=elapsed=null;$('duration').textContent='';$('clock').textContent='Start timer'
+ if(v!=='custom')investigate()
+}
+for(let id of ['session','tool','requirement','complaint','provider'])$(id).oninput=()=>{version++;clearCase()}
+$('txt').onchange=async()=>{version++;clearCase();let f=$('txt').files[0];if(f)$('complaint').value=(await f.text()).slice(0,2000)}
+$('clock').onclick=()=>{
+ if(started===null){started=performance.now();elapsed=null;$('clock').textContent='Stop timer';$('duration').textContent='Timing review…'}
+ else{elapsed=Number(((performance.now()-started)/1000).toFixed(2));started=null;$('clock').textContent='Restart timer';$('duration').textContent=elapsed+' seconds'}
+}
+function save(suite){
+ if(!result)return
+ const {views,...data}=result
+ const out=suite?{requirement:data.requirement,tests:data.tests}:{...data,engineer_review:$('review').value,review_seconds:elapsed}
+ let a=document.createElement('a');a.download=suite?'suite.json':'investigation.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('export').onclick=()=>save(false);$('suite').onclick=()=>save(true);$('run').onclick=investigate
+$('case').onchange()
+</script></html>

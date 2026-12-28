@@ -1,0 +1,8 @@
+[
+ ["ICE","ECM","P0301","Cylinder 1 misfire","A misfire was recorded for cylinder 1. Ignition, fueling and mechanical variation are alternative hypotheses. A speed or RPM trace alone cannot distinguish them.","Compare freeze-frame load and cylinder-specific counters from the same event."],
+ ["ICE","ECM","P0171","Lean mixture","The synthetic monitor reports a lean mixture on bank 1. Air measurement or fuel delivery could be involved.","Request the matching short and long term fuel trim records."],
+ ["ICE","ECM","P0420","Catalyst monitor","The catalyst monitor flagged low efficiency. Monitor conditions and related misfire records matter for interpretation.","Review monitor completion and related event timestamps."],
+ ["ICE","ECM","P0562","Supply voltage","The ECM reported low system voltage. A supply interruption is one hypothesis.","Request timestamped module supply readings and reset history."],
+ ["EV","BMS","P0A80","Battery monitor","A battery monitor flag alone does not establish a failed pack. Sensor disagreement and cell variation are competing hypotheses. Aggregate charge cannot isolate a cell.","Request timestamped cell spread and temperature records from the same session."],
+ ["EV","BMS","P0562","Supply voltage","The BMS reported low system voltage. The code alone does not identify a traction battery failure.","Review low-voltage supply logs and module reset history."]
+]

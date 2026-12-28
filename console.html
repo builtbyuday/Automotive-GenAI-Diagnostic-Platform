@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoDiag AI 4.2 · Review workspace</title>
+<style>[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;font:15px/1.52 "Segoe UI",system-ui,sans-serif;background:#eef3f5;color:#142f41}
+header{color:white;background:#102d40;padding:15px 4%;display:flex;align-items:center;gap:20px;flex-wrap:wrap}header b{font-size:21px}header i{color:#7be3cc;font-style:normal}header a{color:white}header span{margin-left:auto;color:#b9d3dc}
+main{max-width:1580px;margin:auto;display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;padding:24px 3%}
+aside,article,.top{padding:20px;background:white;border:1px solid #dce4eb;border-radius:13px}aside{align-self:start}article{margin-bottom:14px;overflow:auto}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:25px;line-height:1.25}h2{font-size:18px}h3{font-size:16px}
+label,small{font-size:13px;color:#466073;display:block}input,select,textarea,button{font:inherit;border-radius:7px;background:white;color:inherit;border:1px solid #c1d0da;padding:9px;margin:5px 0 12px;width:100%}
+input[type=checkbox]{width:auto}button,summary{cursor:pointer;font-weight:600}button:hover{border-color:#006f65}button:disabled{opacity:.5;cursor:wait}.primary,.on{color:white;background:#006e65;border-color:#006e65}
+nav,.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}nav button,.row button{flex:auto;font-size:14px;width:auto;margin:0;padding:8px 11px}
+details{margin:12px 0}summary{color:#01675d}hr{border:0;border-top:1px solid #dde6eb;margin:16px 0}
+.tag{display:inline-block;background:#daf3ed;color:#005f58;padding:4px 10px;font-size:12px;letter-spacing:.5px;font-weight:700;border-radius:5px;margin-bottom:9px}
+.warn{background:#fff1de;color:#8c4218;padding:9px 13px;margin:8px 0;border-radius:6px}.pass{color:#006e65}.fail,#error{color:#a33923}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e1e9ee;vertical-align:top}th{color:#466073;background:#f2f6f8;font-size:12px;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:13px 0}
+.tile{padding:14px;border-radius:8px;background:#e8f2f3}.tile b{font-size:19px;display:block}
+blockquote{margin:14px 0;border-left:4px solid #168675;padding:6px 14px;background:#f4f9fa}
+img{width:100%;max-width:580px;border:1px solid #d5e1e7}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f9;padding:12px}
+#caseTitle,#note,#error,article{overflow-wrap:anywhere}.top{border-top:4px solid #008d7b}
+canvas{max-width:100%}.bars{display:flex;align-items:center;height:150px;gap:5px;background:linear-gradient(white 49%,#adc4d0 50%,white 51%)}.bars i{flex:1;background:#007e73;border-radius:3px}
+@media(max-width:880px){main{display:block}aside{margin-bottom:16px}header span{margin:0}}
+@media print{aside,nav,header,.row,button{display:none}main{display:block}article{break-inside:avoid}}
+</style>
+<header><b>AutoDiag <i>AI 4.2</i></b> Defect investigation<span id="identity"></span><a id="legacy" href="/service">Service desk ↗</a><a id="traces" href="/diagnostics">Vehicle logs ↗</a></header>
+<main><aside><h2>New investigation</h2>
+<label>Vehicle and ECU<select id="vehicle"><option value="ICE">Petrol · ECM</option><option value="EV">Electric · BMS</option></select></label>
+<label>Reported symptom<textarea rows="4" id="complaint" placeholder="Leave blank to use the case description"></textarea></label>
+<details id="files"><summary>Attach evidence</summary>
+<label>Linked case bundle (JSON)<input type="file" id="bundle" accept=".json"></label>
+<label>Display capture (PNG)<input type="file" id="screen" accept=".png"></label>
+<label>Wiring excerpt (PNG)<input type="file" id="wiring" accept=".png"></label>
+<small>Use matching synthetic data. A custom case requires a catalog-approved requirement.</small></details>
+<div id="options"><label>Investigation mode<select id="provider"><option value="offline">Local models</option><option value="gguf">Local GGUF · text</option><option value="ollama">Local LLM · Ollama</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option></select></label>
+<label id="consentRow" hidden><input type="checkbox" id="consent"> I authorize model processing of images, questions, evidence and planning context.</label></div>
+<button class="primary" id="run">Run investigation</button>
+<p id="error" role="alert"></p><small id="hint">No file selected? The synthetic session and both images are included. No vehicle connection.</small>
+<hr><h2>Review queue</h2><div id="counts"></div><label>Recent cases<select id="queue"></select></label>
+<small>Findings and review status are separate. Reviewing a failure does not make it pass.</small>
+</aside>
+<section><div class="top"><div class="tag" id="badge">EVIDENCE WORKSPACE</div><h1 id="caseTitle">Where did the service tool diverge?</h1><p id="lead">Run a case to compare log bytes with the approved requirement, trace affected tests and review similar incidents.</p><small id="info"></small></div>
+<nav id="tabs"></nav><div id="panel"></div>
+<article id="decision" hidden><h2>Engineer disposition</h2><div id="audit"></div>
+<div id="gate"><textarea id="note" placeholder="Identify the evidence and explain the decision."></textarea><div class="row"><button id="back">Return for evidence</button><button class="primary" id="accept">Mark reviewed</button></div></div>
+<div class="row"><button id="save">Export case JSON</button><button id="suite">Export test suite</button><button onclick="window.print()">Print view</button></div></article>
+</section></main>
+<script>
+const saved=null
+const demoStats=null
+let stats=demoStats
+const $=id=>document.getElementById(id),esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const titles=['Brief','Search','Evidence graph','Visuals','Agent & MCP','Evaluation','Tests','Ask','Agents & specs','Ticket','Metrics']
+const table=(labels,rows)=>'<table><thead><tr>'+labels.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const card=(title,body)=>'<article><h2>'+esc(title)+'</h2>'+body+'</article>'
+const tiles=rows=>'<div class="tiles">'+rows.map(([k,v])=>'<div class="tile"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'
+const pct=x=>x===null?'—':Math.round(x*100)+'%'
+let entry,who={},tab=0
+async function send(path,data){
+ const r=await fetch(path,{method:data?'POST':'GET',headers:{'Authorization':'Bearer '+sessionStorage.getItem('access'),'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(r.status===413)throw Error('Request exceeds 3 MB.')
+ const j=await r.json();if(!r.ok)throw Error(j.error);return j
+}
+function stage(i){
+ const picked=entry.stages[i];entry={...entry,ticket:picked.ticket}
+ render(9)
+}
+function details(n,r){
+ const team=r.team||{agents:[],eligible:false,engine:'Previous release'}
+ const t=entry.ticket
+ if(n===7){
+ let history=(entry.chat||[]).map(m=>'<p><b>'+esc(m.question)+'</b></p><blockquote>'+esc(m.text).replaceAll('\n','<br>')+'<small>'+esc(m.mode+' · '+m.topic)+'</small></blockquote>').join('')
+ return card('Ask about this investigation',history+(saved?'<small>Recorded follow-ups for this case. Use the live workspace to ask new questions.</small>':'<label>Question<input maxlength="500" id="question" placeholder="Which clause failed?"></label><button id="ask" class="primary">Find evidence</button><small>Try “Show similar defects”, “Explain that”, “Which tests apply?” or “What does the manual say?”</small>'))
+ }
+ if(n===8){
+ let checks=team.agents[0]?.details?.checks||[]
+ return card('Specialist handoffs · '+team.engine,table(['Specialist','Finding','Source','Check','ms'],team.agents.map(a=>[a.owner,a.finding,a.source,a.ok?'OK':'Hold',a.ms])))+
+ card('Requirement catalog · training profile',table(['Field','Expected','PDX','Match'],checks.map(c=>[c.field,c.expected,c.observed,c.ok?'Yes':'No']))+
+ (saved?'':'<label>Compare a candidate ODX-D or PDX file<input id="compareFile" type="file" accept=".odx,.odx-d,.pdx"></label><button id="compare">Check candidate</button><div id="difference"></div>')+'<small>The comparison is read-only. Try the supplied EV discrepancy file to see a scale mismatch.</small>')
+ }
+ if(n===9){
+ let body='<p>Local issue simulator · No external submission</p>'
+ if(!t){
+ body+=entry.state==='Reviewed'&&team.eligible&&who.role!=='viewer'?'<button id="ticket" class="primary">Create simulated issue</button>':'Review a verified failure first. Incomplete or passing cases cannot create a ticket.'
+ }else{
+ if(saved)body+='<div class="row">'+entry.stages.map((x,i)=>'<button onclick="stage('+i+')">'+esc(x.label)+'</button>').join('')+'</div>'
+ body+='<div class="tag">'+esc(t.ref+' · '+t.state)+'</div><h3>'+esc(t.fields.summary)+'</h3><pre>'+esc(t.fields.description)+'</pre>'
+ if(t.attempts.length)body+=table(['Retest','Result','Coverage','Replays'],t.attempts.map(a=>[a.session,a.finding,a.coverage?'Complete':'Partial',a.replays?'Matched':'Mismatch']))
+ if(t.state==='Closed')body+='<blockquote>'+esc(t.note)+'<small>'+esc(t.reviewer+' · '+t.closed)+'</small></blockquote>'
+ if(!saved&&['Open','Rework'].includes(t.state)&&['engineer','owner'].includes(who.role))body+='<label>Corrected case JSON (optional)<input id="replacement" type="file" accept=".json"></label><button id="retest">Run retest</button><small>Without an upload the app uses the corrected synthetic session for this vehicle. Only use that session with the original demo.</small>'
+ if(!saved&&t.state==='Retest passed'&&['reviewer','owner'].includes(who.role))body+='<label>Closure evidence<textarea id="closing"></textarea></label><button id="closeIssue">Close simulated issue</button>'
+ }
+ return card('Defect lifecycle',body)+card('Original evidence',esc(r.summary)+'<p>The original finding is immutable. A retest records a separate result.</p>')
+ }
+ if(n===10){
+ let s=stats
+ return card('Project activity · latest 100 cases',tiles([['Investigations',s.total],['Original failures',s.failures],['Reviewed',s.reviewed],['Median engine time',s.median_ms+' ms'],['Rejected claims',s.rejected],['Provider reports',s.measured_provider_reports],['Replays',s.tests]]))+
+ card('Latest 100 simulated issues',table(['Reference','Case','State'],s.tickets.map(i=>[i.ref,i.id,i.state])))+
+ card('Case generation trace',table(['Operation','Time (ms)'],r.actions.map(t=>[t.action,t.ms]))+'<p>Processing latency excludes human review time. A local fallback does not count as a provider report.</p>')
+ }
+ return ''
+}
+function hook(n){
+ if(saved)return
+ const bind=(id,fn)=>{if($(id))$(id).onclick=()=>safe(async()=>{const old=entry.id;const updated=await fn();if(!updated||entry.id!==old)return;await refresh();openCase(updated);render(n)})}
+ bind('ask',()=>send('/work/ask',{id:entry.id,question:$('question').value,provider:$('provider').value,consent:$('consent').checked}))
+ bind('ticket',()=>send('/work/ticket',{id:entry.id}))
+ bind('retest',async()=>{const f=$('replacement').files[0];return send('/work/retest',{id:entry.id,fixture:!f,case:f?JSON.parse(await f.text()):null})})
+ bind('closeIssue',()=>send('/work/close',{id:entry.id,note:$('closing').value}))
+ bind('compare',async()=>{
+ const f=$('compareFile').files[0];if(!f||f.size>1500000)throw Error('Select a training file up to 1.5 MB')
+ const file=await new Promise((ok,no)=>{const a=new FileReader();a.onload=()=>ok(a.result.split(',')[1]);a.onerror=no;a.readAsDataURL(f)})
+ const j=await send('/work/compare',{id:entry.id,file})
+ $('difference').innerHTML=table(['Field','Baseline','Candidate','Match'],j.comparison.map(c=>[c.field,c.expected,c.observed,c.ok?'Yes':'No']))+'<p>Affected baseline tests: '+esc(j.affected.join(', ')||'None')+'</p>'
+ })
+}
+
+function render(n){
+ tab=n
+ const r=entry.data,c=r.first.checks
+ $('badge').textContent=r.vehicle+' / '+r.spec.ecu+'   ·   '+r.status+'   ·   '+entry.state
+ $('caseTitle').textContent=r.summary
+ $('lead').textContent=r.defect
+ $('info').textContent=r.session+'  •  '+r.spec.variant+'  •  software '+r.spec.software+'  •  '+r.policy+'  •  '+r.elapsed_ms+' ms'
+ $('tabs').innerHTML=''
+ ;[0,7,8,9,10,1,2,3,4,5,6].forEach(i=>{let b=document.createElement('button');b.textContent=titles[i];b.className=i===n?'on':'';b.onclick=()=>render(i);$('tabs').appendChild(b)})
+ let out=''
+ if(n===0){
+ out=card('Investigation summary',r.claims.map(q=>'<blockquote><small>'+esc(q.source)+'</small>'+esc(q.text)+'</blockquote>').join('')+r.issues.map(w=>'<p class="warn">'+esc(w)+'</p>').join(''))
+ out+=card('Requirement validation',table(['Clause','Expected','Observed','Status'],c.map(t=>[t.clause,t.expected,t.actual,t.verdict])))
+ out+=card('Competing explanations',r.hypotheses.map(h=>'<h3>'+esc(h.rank+' · '+h.title)+'</h3><p>'+esc(h.support)+'</p><p><b>Limit</b> '+esc(h.counter)+'</p><p><b>Verify</b> '+esc(h.review)+'</p>').join('<hr>')||'No failed clause to explain.')
+ }
+ if(n===1){
+ out=card('Transformer embedding', '<small>Normalized query vector · first 16 values</small><div class="bars">'+r.embedding.slice(0,16).map((x,i)=>'<i title="'+i+' '+x.toFixed(3)+'" style="height:'+Math.abs(x)*120+'px;transform:translateY('+(-60*x)+'px);background:'+(x<0?'#d88a46':'#007e73')+'"></i>').join('')+'</div>')
+ out+=card('Hybrid search and reranking',r.ranking.length?table(['Case','BM25','Cosine','Fusion rank','Pair score','Final rank'],r.ranking.map((h,i)=>[h.id,h.bm25,h.cosine,h.before,h.cross,i+1]))+'<p>Ranks combine keyword and vector retrieval, joint text scoring and the measured failure type. Scores are not probabilities.</p>':'No matching case or no failure to search.')
+ out+=r.ranking.map(h=>card(h.id+' · '+h.signature,'<p>'+esc(h.symptom)+'</p><small>Prior resolution</small>'+esc(h.resolution))).join('')
+ }
+ if(n===2){
+ let links=r.graph.paths
+ out=card('Change impact · '+r.graph.start,'<p>Fault records refer to the selected session. Shared hardware does not establish causality.</p>'+table(['Connected record','Path from baseline'],Object.entries(links).map(([end,path])=>{let cur=r.graph.start;let desc=cur;for(let [a,b,c] of path){let direct=cur===a;cur=direct?c:a;desc+=(direct?' → ':' ← ')+b+(direct?' → ':' ← ')+cur}return [end,desc]})))
+ }
+ if(n===3){
+ out=r.visuals.map(v=>card(v.kind+' · '+v.mode,'<img alt="Case evidence" src="data:image/png;base64,'+v.image+'"><p>'+esc(v.warning)+'</p><pre>'+esc(v.text||'No local OCR')+'</pre><b>'+esc(v.comparison)+'</b><p>'+esc(v.labels.join(' · '))+'</p>'+esc(v.observation))).join('')||card('Visual evidence','No image attached.')
+ }
+ if(n===4)out=card('Tool decisions · '+r.policy,table(['Action','Selection reason','ms'],r.actions.map(t=>[t.action,t.reason,t.ms]))+'<p>Read-only requests through a local MCP server. The engineer retains decision authority.</p>')
+ if(n===5){
+ let j=r.claim_check
+ out=card('Claim attribution · '+r.origin,tiles([['Citation support',pct(j.support)],['Unsupported claims',pct(j.unsupported_rate)],['Evidence coverage',pct(j.coverage)],['Rejected claims',j.rejected_count]])+'<p>Exact text and source checks measure attribution, not truth. Local extraction is not a live LLM evaluation.</p>'+table(['Source','Available evidence'],Object.entries(r.evidence))+'<pre>'+esc(JSON.stringify(r.usage,null,2))+'</pre>')
+ }
+ if(n===6)out=card('Regression scope',r.tests.length?table(['ID','Scenario','Expected','Replay','Matches'],r.tests.map(t=>[t.id,t.kind,t.expected,t.actual,t.matched?'Yes':'No']))+'<p>A planned rejection can be a successful test. These are offline replays.</p>':'No generated regressions for this finding.')
+ if(n>6)out=details(n,r)
+ if((n===0 || n===4) && r.team?.isolation?.length){
+   out+=card('Failure isolation',r.team.isolation.map(x=>'<h3>Row '+esc(x.row)+' · '+esc(x.failed.join(', ')||'Incomplete')+'</h3><p>'+esc(x.decision)+'</p>'+(x.trials.length?table(['Changed field','ms','Display','Result','Unresolved'],x.trials.map(t=>[t.change.join(' + '),t.ms,t.display,t.result,t.remaining.join(', ')||'—'])):'')).join('')+'<p>Offline comparisons preserve the original observations. A simulated pass cannot close a ticket.</p>')
+ }
+ const a=r.analysis
+ if(a && (n===0 || n===6)){
+   let h=a.draft
+   let body='<p>'+esc(a.reason)+'</p>'
+   if(a.timing)body+='<p><b>Calculated overrun</b> '+esc(a.timing.actual_ms)+' ms − '+esc(a.timing.limit_ms)+' ms = '+esc(a.timing.overrun_ms)+' ms</p>'
+   if(h)body+='<h3>Model proposal · engineer review required</h3><p>'+esc(h.hypothesis)+'</p><p><b>Alternative</b> '+esc(h.alternative)+'</p><p><b>Evidence gap</b> '+esc(h.limitation)+'</p><p><b>Next check</b> '+esc(h.next_check)+'</p>'+table([a.facts.NOTES?'Bound record':'Cited record','Evidence'],h.citations.map(k=>[k,typeof a.facts[k]==='string'?a.facts[k]:JSON.stringify(a.facts[k])]))
+   if(a.pair.length)body+=table(['Simulation','DID','Response','ms','Display','Expected','Replay','Failed clause'],a.pair.map(t=>[t.kind,t.exchange.did,t.exchange.response,t.exchange.ms,t.display??'—',t.expected,t.actual,t.checks.filter(x=>x.verdict==='FAIL').map(x=>x.clause).join(', ')||'—']))+'<p>Simulated inputs illustrate the check. They cannot establish causality.</p>'
+   out+=card('Investigation lab · '+a.outcome,body)
+ }
+ if(a && (n===4 || n===5))out+=card('Review decisions · '+a.outcome,'<p>'+esc(a.reason)+' · '+a.attempts+' proposal attempts</p><pre>'+esc(JSON.stringify(a.history,null,2))+'</pre>')
+ $('panel').innerHTML=out;hook(n)
+ $('decision').hidden=false
+ $('audit').innerHTML=table(['Actor','State','UTC','Review note'],entry.events.map(e=>[e.actor,e.state,e.ts,e.note]))
+ $('gate').hidden=!!saved||!['owner','reviewer'].includes(who.role)||!['Awaiting review','Needs evidence'].includes(entry.state)
+ $('accept').disabled=entry.state==='Needs evidence';$('suite').disabled=!r.tests.length
+}
+async function refresh(){
+ let rows
+ if(saved){who={project:'Synthetic preview',user:'Read only'};rows=Object.values(saved).map(x=>({id:x.id,variant:x.data.vehicle,state:x.state}))}
+ else{let j=await send('/work');who=j.identity;rows=j.cases;stats=j.stats}
+ $('identity').textContent=who.project+'  /  '+who.user
+ if(who.role&&who.role!=='owner')$('legacy').hidden=$('traces').hidden=true
+ $('queue').innerHTML='<option value="">Select a case</option>'
+ for(let row of rows){let o=document.createElement('option');o.value=row.id;o.textContent=row.variant+' · '+row.id+' · '+row.state;$('queue').appendChild(o)}
+ $('counts').textContent=rows.length+' recent · '+rows.filter(r=>r.state==='Awaiting review').length+' awaiting review'
+}
+async function safe(fn){$('error').textContent='';$('run').disabled=true;try{await fn()}catch(e){$('error').textContent=e.message}finally{$('run').disabled=false}}
+function openCase(j){entry=j;$('note').value='';$('queue').value=j.id;render(0)}
+$('queue').onchange=()=>safe(async()=>{let id=$('queue').value;if(id)openCase(saved?saved[id]:await send('/work/get',{id}))})
+$('provider').onchange=()=>{$('consentRow').hidden=$('provider').value==='offline';$('consent').checked=false}
+$('run').onclick=()=>safe(async()=>{
+ const a={vehicle:$('vehicle').value,complaint:$('complaint').value,provider:$('provider').value,consent:$('consent').checked,images:{}}
+ if(saved){openCase(saved[a.vehicle]);return}
+ const bundle=$('bundle').files[0]
+ if(bundle)a.case=JSON.parse(await bundle.text())
+ for(let k of ['screen','wiring']){
+ let f=$(k).files[0];if(!f)continue
+ if(f.size>2000000)throw Error('Choose a smaller PNG.')
+ a.images[k]=await new Promise((ok,no)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result.split(',')[1]);reader.onerror=no;reader.readAsDataURL(f)})
+ }
+ const j=await send('/work/run',a);await refresh();openCase(j)
+})
+for(let key of ['accept','back'])$(key).onclick=()=>safe(async()=>{
+ const j=await send('/work/review',{id:entry.id,decision:key==='accept'?'Reviewed':'Returned',note:$('note').value})
+ await refresh();openCase(j)
+})
+for(let k of ['save','suite'])$(k).onclick=()=>{
+ let a=document.createElement('a'),data=k==='suite'?{requirement:entry.data.spec,tests:entry.data.tests,experiments:entry.data.analysis?.pair||[]}:entry
+ a.download=k+'-'+entry.id+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+if(saved){
+ for(let k of ['files','options','legacy','traces'])$(k).hidden=true
+ $('complaint').parentElement.hidden=true;$('run').textContent='View recorded case';$('hint').textContent='Saved case history. Open Ask, Agents & specs, Ticket and Metrics. Run Start.cmd for live input.'
+ safe(async()=>{await refresh();openCase(saved.ICE)})
+}else{
+ if(location.hash)sessionStorage.setItem('access',location.hash.slice(1))
+ window.history.replaceState(null,'','/')
+ safe(refresh)
+}
+</script></html>

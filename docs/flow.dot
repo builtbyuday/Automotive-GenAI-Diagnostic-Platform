@@ -1,0 +1,25 @@
+digraph case {
+ graph[rankdir=TB, bgcolor="#f2f6fa", pad=.40, nodesep=.32, ranksep=.4, labelloc=t, label="AutoDiag AI 3.0    /    Engineering evidence flow", fontname="Helvetica",fontsize=21,fontcolor="#102d40"]
+ node[shape=box style="rounded,filled" fillcolor="white" color="#bacbd8" margin=".18,.12" fontname="Helvetica" fontcolor="#102d40"]
+ edge[color="#527284" arrowsize=.65 fontname="Helvetica" fontsize=10]
+ intake[label="Symptom + session + tool activity"]
+ baseline[label="Vehicle, ECU and revision check"]
+ analysis[label="UDS evidence and requirement verdict"]
+ plan[label="Bounded investigation agent" fillcolor="#102d40" fontcolor="white"]
+ vision[label="OCR + optional vision model"]
+ retrieval[label="BM25 + transformer\\nRank fusion + joint reranking"]
+ graphdb[label="Typed dependency paths"]
+ tests[label="Offline replay vectors"]
+ eval[label="Citation checks + evidence gaps" fillcolor="#ccefe5"]
+ review[label="Engineer review" fillcolor="#102d40" fontcolor="white"]
+ queue[label="Project queue + decision log"]
+ intake->baseline->analysis->plan
+ plan->vision [label="images"]
+ plan->retrieval [label="failure"]
+ plan->graphdb [label="impact"]
+ plan->tests [label="failure"]
+ retrieval->tests [label="similar incident"]
+ vision->eval;retrieval->eval;graphdb->eval;tests->eval
+ eval->review->queue
+ review->intake [label="return for evidence" style=dashed constraint=false]
+}

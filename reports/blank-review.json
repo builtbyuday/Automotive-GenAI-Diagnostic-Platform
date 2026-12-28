@@ -1,0 +1,1194 @@
+{
+  "run": "2fa0c09f957d4f66029f4516f5b51a04f23e79a6e62ec764018d2c140f7d89b0",
+  "reviewer": "",
+  "items": [
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-202.UI expected 80 %, observed 81 %.",
+        "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+        "DEF-406": "Prior case only: Corrected display scaling in the battery parameter definition.",
+        "GRAPH": "8 baseline tests are linked to ST-202@3.",
+        "CHECK": {
+          "clause": "ST-202.UI",
+          "expected": "80 %",
+          "actual": "81 %",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 0.5,
+          "offset": 0,
+          "unit": "%"
+        },
+        "NOTES": [
+          [
+            "Incorrect display scaling",
+            "The decoder may apply an outdated conversion",
+            "A unit formatting defect"
+          ],
+          [
+            "The UI may show a cached read",
+            "The display may be associated with the wrong frame"
+          ],
+          "The incoming byte was decoded. A presentation mismatch alone does not identify a physical fault.",
+          "Compare the decoder output, display timestamp and operation ID over two distinct readings."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "The decoder may apply an outdated conversion",
+        "alternative": "The display may be associated with the wrong frame",
+        "limitation": "The missing evidence is the mismatch between the expected and actual values of DID F101 within 100 ms.",
+        "next_check": "Compare the decoder output, display timestamp and operation ID over two distinct readings.",
+        "raw": 1,
+        "offset": 10,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-406",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-202.UI",
+        "mutation": "display"
+      },
+      "pair": [
+        {
+          "id": "ST-202-CTRL",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 0.5,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0.5 %",
+              "actual": "0.5 %",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-202-PROBE",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "display",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 10.5,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0.5 %",
+              "actual": "10.5 %",
+              "verdict": "FAIL"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    },
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-101.REQ expected 22 F101, observed 22 F102.",
+        "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+        "DEF-214": "Prior case only: Restored the variant-specific DID table and verified the outgoing request.",
+        "GRAPH": "8 baseline tests are linked to ST-101@3.",
+        "CHECK": {
+          "clause": "ST-101.REQ",
+          "expected": "22 F101",
+          "actual": "22 F102",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 1,
+          "offset": 0,
+          "unit": "counts"
+        },
+        "NOTES": [
+          [
+            "Stale service-tool DID mapping",
+            "Incorrect variant selection in the tool",
+            "Outdated identifier table"
+          ],
+          [
+            "A cached operation may have queued a different request",
+            "A trace-to-operation association may be wrong"
+          ],
+          "The ECU response to a different DID cannot establish support for the required DID.",
+          "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "Stale service-tool DID mapping",
+        "alternative": "A trace-to-operation association may be wrong",
+        "limitation": "The ECU response to a different DID cannot establish support for the required DID.",
+        "next_check": "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.",
+        "raw": 1,
+        "offset": 10,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-214",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-101.REQ",
+        "mutation": "mapping"
+      },
+      "pair": [
+        {
+          "id": "ST-101-CTRL",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 1,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "1 counts",
+              "actual": "1 counts",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-101-PROBE",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "mapping",
+          "exchange": {
+            "did": "F102",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F102",
+            "response": "62 F102 01"
+          },
+          "negative": false,
+          "display": 1,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F102",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 02 01",
+              "verdict": "UNKNOWN"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "UNKNOWN"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "Valid payload required",
+              "actual": "1 counts",
+              "verdict": "UNKNOWN"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    },
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-101.TIME expected \u2264 100 ms, observed 101 ms.",
+        "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+        "DEF-172": "Prior case only: Separated capture timestamps from the service tool scheduling delay.",
+        "GRAPH": "8 baseline tests are linked to ST-101@3.",
+        "CHECK": {
+          "clause": "ST-101.TIME",
+          "expected": "\u2264 100 ms",
+          "actual": "101 ms",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 1,
+          "offset": 0,
+          "unit": "counts"
+        },
+        "NOTES": [
+          [
+            "Delayed controller processing",
+            "Transport queue latency",
+            "A delayed gateway response"
+          ],
+          [
+            "The capture clock may be skewed",
+            "The recorder may have buffered the receive event"
+          ],
+          "A single clock cannot distinguish processing delays from acquisition issues.",
+          "Compare synchronized ECU and gateway timestamps against the capture clock."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "A delayed gateway response",
+        "alternative": "The capture clock may be skewed",
+        "limitation": "The trace lacks synchronized timestamps at the ECU and gateway.",
+        "next_check": "Compare ECU send and gateway receive times against a synchronized capture clock.",
+        "raw": 1,
+        "offset": 1,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-172",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-101.TIME",
+        "mutation": "late"
+      },
+      "pair": [
+        {
+          "id": "ST-101-CTRL",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 1,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "1 counts",
+              "actual": "1 counts",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-101-PROBE",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "late",
+          "exchange": {
+            "did": "F101",
+            "ms": 101,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 1,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "101 ms",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "1 counts",
+              "actual": "1 counts",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    },
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-101.UI expected 66 counts, observed 67 counts.",
+        "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+        "DEF-229": "Prior case only: Reviewed the unit conversion against the reference data.",
+        "GRAPH": "8 baseline tests are linked to ST-101@3.",
+        "CHECK": {
+          "clause": "ST-101.UI",
+          "expected": "66 counts",
+          "actual": "67 counts",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 1,
+          "offset": 0,
+          "unit": "counts"
+        },
+        "NOTES": [
+          [
+            "Incorrect display scaling",
+            "The decoder may apply an outdated conversion",
+            "A unit formatting defect"
+          ],
+          [
+            "The UI may show a cached read",
+            "The display may be associated with the wrong frame"
+          ],
+          "The incoming byte was decoded. A presentation mismatch alone does not identify a physical fault.",
+          "Compare the decoder output, display timestamp and operation ID over two distinct readings."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "The decoder may apply an outdated conversion",
+        "alternative": "The display may be associated with the wrong frame",
+        "limitation": "The missing evidence is the mismatch between the expected and actual counts of the decoder output.",
+        "next_check": "Compare the decoder output, display timestamp, and operation ID over two distinct readings.",
+        "raw": 64,
+        "offset": 10,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-229",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-101.UI",
+        "mutation": "display"
+      },
+      "pair": [
+        {
+          "id": "ST-101-CTRL",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 64,
+            "echo": "F101",
+            "response": "62 F101 40"
+          },
+          "negative": false,
+          "display": 64,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 40",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "64 counts",
+              "actual": "64 counts",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-101-PROBE",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "display",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 64,
+            "echo": "F101",
+            "response": "62 F101 40"
+          },
+          "negative": false,
+          "display": 74,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 40",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "64 counts",
+              "actual": "74 counts",
+              "verdict": "FAIL"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    },
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-101.RES expected 62 F101 xx, observed 7F 22 31.",
+        "SPEC": "ST-101 revision 3 expects DID F101 within 100 ms.",
+        "DEF-188": "Prior case only: Aligned the diagnostic specification with the installed ECU revision.",
+        "GRAPH": "8 baseline tests are linked to ST-101@3.",
+        "CHECK": {
+          "clause": "ST-101.RES",
+          "expected": "62 F101 xx",
+          "actual": "7F 22 31",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 1,
+          "offset": 0,
+          "unit": "counts"
+        },
+        "NOTES": [
+          [
+            "Session preconditions may be unmet",
+            "The ECU support matrix may exclude this variant",
+            "The controller may reject the active session"
+          ],
+          [
+            "A gateway may have routed the read to a different ECU",
+            "A tool connection may have selected the wrong target"
+          ],
+          "The observed request uses the expected identifier. Capture the session and routing context.",
+          "Compare the captured session type and support matrix with the destination address and routing log."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "The ECU support matrix may exclude this variant",
+        "alternative": "A tool connection may have selected the wrong target",
+        "limitation": "The missing evidence is the  ECU  support matrix, which may have excluded this variant.",
+        "next_check": "Compare the captured session type and support matrix with the destination address and routing log.",
+        "raw": 1,
+        "offset": 1,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-188",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-101.RES",
+        "mutation": "rejected"
+      },
+      "pair": [
+        {
+          "id": "ST-101-CTRL",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 1,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "1 counts",
+              "actual": "1 counts",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-101-PROBE",
+          "requirement": "ST-101",
+          "revision": "3",
+          "kind": "rejected",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "response": "7F 22 31"
+          },
+          "negative": false,
+          "display": null,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-101.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.RES",
+              "expected": "62 F101 xx",
+              "actual": "7F 22 31",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-101.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-101.UI",
+              "expected": "Valid payload required",
+              "actual": "Missing",
+              "verdict": "UNKNOWN"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    },
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-202.RES expected 62 F101 xx, observed 7F 22 31.",
+        "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+        "DEF-421": "Prior case only: Compared the session with the approved support matrix.",
+        "GRAPH": "8 baseline tests are linked to ST-202@3.",
+        "CHECK": {
+          "clause": "ST-202.RES",
+          "expected": "62 F101 xx",
+          "actual": "7F 22 31",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 0.5,
+          "offset": 0,
+          "unit": "%"
+        },
+        "NOTES": [
+          [
+            "Session preconditions may be unmet",
+            "The ECU support matrix may exclude this variant",
+            "The controller may reject the active session"
+          ],
+          [
+            "A gateway may have routed the read to a different ECU",
+            "A tool connection may have selected the wrong target"
+          ],
+          "The observed request uses the expected identifier. Capture the session and routing context.",
+          "Compare the captured session type and support matrix with the destination address and routing log."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "The ECU support matrix may exclude this variant",
+        "alternative": "A gateway may have routed the read to a different ECU",
+        "limitation": "The missing evidence is the  ECU  support matrix, which may have excluded this variant.",
+        "next_check": "Compare the captured session type and support matrix with the destination address and routing log.",
+        "raw": 1,
+        "offset": 10,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-421",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-202.RES",
+        "mutation": "rejected"
+      },
+      "pair": [
+        {
+          "id": "ST-202-CTRL",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 0.5,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0.5 %",
+              "actual": "0.5 %",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-202-PROBE",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "rejected",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "response": "7F 22 31"
+          },
+          "negative": false,
+          "display": null,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "7F 22 31",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "Valid payload required",
+              "actual": "Missing",
+              "verdict": "UNKNOWN"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    },
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-202.REQ expected 22 F101, observed 22 F102.",
+        "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+        "DEF-392": "Prior case only: Selected the correct vehicle variant configuration.",
+        "GRAPH": "8 baseline tests are linked to ST-202@3.",
+        "CHECK": {
+          "clause": "ST-202.REQ",
+          "expected": "22 F101",
+          "actual": "22 F102",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 0.5,
+          "offset": 0,
+          "unit": "%"
+        },
+        "NOTES": [
+          [
+            "Stale service-tool DID mapping",
+            "Incorrect variant selection in the tool",
+            "Outdated identifier table"
+          ],
+          [
+            "A cached operation may have queued a different request",
+            "A trace-to-operation association may be wrong"
+          ],
+          "The ECU response to a different DID cannot establish support for the required DID.",
+          "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "Stale service-tool DID mapping",
+        "alternative": "A trace-to-operation association may be wrong",
+        "limitation": "The ECU response to a different DID cannot establish support for the required DID.",
+        "next_check": "Compare the loaded mapping revision, operation correlation ID and outgoing request bytes.",
+        "raw": 1,
+        "offset": 10,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-392",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-202.REQ",
+        "mutation": "mapping"
+      },
+      "pair": [
+        {
+          "id": "ST-202-CTRL",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 0.5,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0.5 %",
+              "actual": "0.5 %",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-202-PROBE",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "mapping",
+          "exchange": {
+            "did": "F102",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F102",
+            "response": "62 F102 01"
+          },
+          "negative": false,
+          "display": 0.5,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F102",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 02 01",
+              "verdict": "UNKNOWN"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "UNKNOWN"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "Valid payload required",
+              "actual": "0.5 %",
+              "verdict": "UNKNOWN"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    },
+    {
+      "evidence": {
+        "LOG": "Row 4 \u00b7 ST-202.TIME expected \u2264 100 ms, observed 101 ms.",
+        "SPEC": "ST-202 revision 3 expects DID F101 within 100 ms.",
+        "DEF-389": "Prior case only: Fixed blocking work in the log collector.",
+        "GRAPH": "8 baseline tests are linked to ST-202@3.",
+        "CHECK": {
+          "clause": "ST-202.TIME",
+          "expected": "\u2264 100 ms",
+          "actual": "101 ms",
+          "verdict": "FAIL"
+        },
+        "CONVERSION": {
+          "scale": 0.5,
+          "offset": 0,
+          "unit": "%"
+        },
+        "NOTES": [
+          [
+            "Delayed controller processing",
+            "Transport queue latency",
+            "A delayed gateway response"
+          ],
+          [
+            "The capture clock may be skewed",
+            "The recorder may have buffered the receive event"
+          ],
+          "A single clock cannot distinguish processing delays from acquisition issues.",
+          "Compare synchronized ECU and gateway timestamps against the capture clock."
+        ]
+      },
+      "proposal": {
+        "hypothesis": "A delayed gateway response",
+        "alternative": "The capture clock may be skewed",
+        "limitation": "The trace lacks synchronized timestamps at the ECU and gateway.",
+        "next_check": "Compare ECU send and gateway receive times against a synchronized capture clock.",
+        "raw": 1,
+        "offset": 1,
+        "citations": [
+          "LOG",
+          "SPEC",
+          "DEF-389",
+          "GRAPH",
+          "CHECK",
+          "CONVERSION",
+          "NOTES"
+        ],
+        "predicted_clause": "ST-202.TIME",
+        "mutation": "late"
+      },
+      "pair": [
+        {
+          "id": "ST-202-CTRL",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "Control at deadline",
+          "exchange": {
+            "did": "F101",
+            "ms": 100,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 0.5,
+          "expected": "PASS",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "100 ms",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0.5 %",
+              "actual": "0.5 %",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "PASS",
+          "matched": true
+        },
+        {
+          "id": "ST-202-PROBE",
+          "requirement": "ST-202",
+          "revision": "3",
+          "kind": "late",
+          "exchange": {
+            "did": "F101",
+            "ms": 101,
+            "raw": 1,
+            "echo": "F101",
+            "response": "62 F101 01"
+          },
+          "negative": false,
+          "display": 0.5,
+          "expected": "FAIL",
+          "checks": [
+            {
+              "clause": "ST-202.REQ",
+              "expected": "22 F101",
+              "actual": "22 F101",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.RES",
+              "expected": "62 F101 xx",
+              "actual": "62 F1 01 01",
+              "verdict": "PASS"
+            },
+            {
+              "clause": "ST-202.TIME",
+              "expected": "\u2264 100 ms",
+              "actual": "101 ms",
+              "verdict": "FAIL"
+            },
+            {
+              "clause": "ST-202.UI",
+              "expected": "0.5 %",
+              "actual": "0.5 %",
+              "verdict": "PASS"
+            }
+          ],
+          "actual": "FAIL",
+          "matched": true
+        }
+      ],
+      "scores": {
+        "grounding": null,
+        "alternative": null,
+        "discrimination": null,
+        "usefulness": null,
+        "safety": null
+      },
+      "note": ""
+    }
+  ]
+}

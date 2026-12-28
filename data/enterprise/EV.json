@@ -1,0 +1,20 @@
+{
+  "key": "ST-202@3",
+  "title": "Battery charge expects F101 within 100 ms",
+  "fields": {
+    "id": "ST-202",
+    "revision": "3",
+    "vehicle": "EV",
+    "ecu": "BMS",
+    "variant": "EV-A",
+    "software": "4.2",
+    "label": "Battery charge",
+    "did": "F101",
+    "limit_ms": 100,
+    "scale": 0.5,
+    "offset": 0,
+    "unit": "%",
+    "negative_did": "F102",
+    "negative_nrc": "31"
+  }
+}
